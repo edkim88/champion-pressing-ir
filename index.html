@@ -10,12 +10,9 @@
 :root {
   --primary: #0066FF;
   --primary-dark: #0054D1;
+  --primary-light: #3385FF;
   --dark: #001536;
   --charcoal: #002966;
-  --green: #009632;
-  --green-dark: #004517;
-  --green-light: #D9FFE6;
-  --red: #E53935;
   --blue-50: #EAF2FE;
   --blue-100: #C9DEFE;
   --blue-200: #9EC5FF;
@@ -26,9 +23,7 @@
   --text-mid: #555555;
   --text-light: #999999;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 body {
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
   background: #0a0a1a;
@@ -37,947 +32,279 @@ body {
   height: 100vh;
   width: 100vw;
 }
-
-/* ── Slide Container ── */
-.deck {
-  width: 100vw;
-  height: 100vh;
-  position: relative;
-}
-
+.deck { width: 100vw; height: 100vh; position: relative; }
 .slide {
-  position: absolute;
-  top: 0; left: 0;
+  position: absolute; top: 0; left: 0;
   width: 100%; height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: flex; flex-direction: column; justify-content: center;
   padding: 60px 80px;
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 0; transform: translateY(30px);
   transition: opacity 0.6s ease, transform 0.6s ease;
-  pointer-events: none;
-  overflow: hidden;
+  pointer-events: none; overflow: hidden;
 }
-
-.slide.active {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-/* ── Backgrounds ── */
-.bg-dark {
-  background: linear-gradient(135deg, #000a1f 0%, #001536 40%, #002966 100%);
-  color: white;
-}
-
-.bg-white {
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-}
-
-.bg-gradient-blue {
-  background: linear-gradient(135deg, #001536 0%, #0066FF 100%);
-  color: white;
-}
-
-/* Decorative elements */
+.slide.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.bg-dark { background: linear-gradient(135deg, #000a1f 0%, #001536 40%, #002966 100%); color: white; }
+.bg-white { background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%); }
 .slide::before {
-  content: '';
-  position: absolute;
-  top: -200px; right: -200px;
-  width: 600px; height: 600px;
-  border-radius: 50%;
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
   background: radial-gradient(circle, rgba(0,102,255,0.08) 0%, transparent 70%);
   pointer-events: none;
 }
-
-.bg-dark::before {
-  background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%);
-}
-
+.bg-dark::before { background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%); }
 .slide::after {
-  content: '';
-  position: absolute;
-  bottom: -150px; left: -150px;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,150,50,0.06) 0%, transparent 70%);
+  content: ''; position: absolute; bottom: -150px; left: -150px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,255,0.05) 0%, transparent 70%);
   pointer-events: none;
 }
-
-/* ── Top accent bar ── */
-.top-bar {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 4px;
-  background: linear-gradient(90deg, var(--primary) 0%, #3385FF 50%, var(--green) 100%);
-}
-
-/* ── Slide Number ── */
-.slide-num {
-  position: absolute;
-  bottom: 24px; right: 40px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-light);
-  letter-spacing: 1px;
-}
+.top-bar { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 50%, var(--primary-light) 100%); }
+.slide-num { position: absolute; bottom: 24px; right: 40px; font-size: 13px; font-weight: 500; color: var(--text-light); letter-spacing: 1px; }
 .bg-dark .slide-num { color: rgba(255,255,255,0.4); }
-
-/* ── Typography ── */
-.section-label {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 12px;
-}
+.section-label { font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
 .bg-dark .section-label { color: var(--blue-200); }
-
-h1 {
-  font-size: 48px;
-  font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
-}
-
-h2 {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 8px;
-  letter-spacing: -0.5px;
-}
-
-h3 {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.subtitle {
-  font-size: 18px;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--text-mid);
-  max-width: 700px;
-}
+h1 { font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 16px; letter-spacing: -1px; }
+h2 { font-size: 36px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; letter-spacing: -0.5px; }
+h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+.subtitle { font-size: 18px; font-weight: 300; line-height: 1.6; color: var(--text-mid); max-width: 700px; }
 .bg-dark .subtitle { color: rgba(158,197,255,0.8); }
-
-/* ── Cards ── */
-.card-grid {
-  display: grid;
-  gap: 20px;
-  margin-top: 24px;
-}
+.card-grid { display: grid; gap: 20px; margin-top: 24px; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .grid-2x2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-
 .card {
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(0,102,255,0.1);
-  border-radius: 16px;
-  padding: 28px;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,102,255,0.1); border-radius: 16px; padding: 28px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0,102,255,0.12);
-}
-
-.card-accent {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 4px;
-  border-radius: 16px 16px 0 0;
-  background: var(--primary);
-}
-
-.card.dark {
-  background: rgba(0,21,54,0.6);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(0,102,255,0.2);
-  color: white;
-}
-
-.card.dark:hover {
-  box-shadow: 0 20px 40px rgba(0,102,255,0.2);
-}
-
-/* ── Glass card ── */
-.glass {
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 16px;
-  padding: 28px;
-}
-
-/* ── Stat cards ── */
-.stat-big {
-  font-size: 36px;
-  font-weight: 900;
-  color: var(--primary);
-  line-height: 1;
-  margin-bottom: 8px;
-}
-
-.stat-label {
-  font-size: 13px;
-  color: var(--text-mid);
-  line-height: 1.5;
-}
-
-/* ── Tags / Badges ── */
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
+.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,102,255,0.12); }
+.card-accent { position: absolute; top: 0; left: 0; width: 100%; height: 4px; border-radius: 16px 16px 0 0; background: var(--primary); }
+.card.dark { background: rgba(0,21,54,0.6); backdrop-filter: blur(20px); border: 1px solid rgba(0,102,255,0.2); color: white; }
+.card.dark:hover { box-shadow: 0 20px 40px rgba(0,102,255,0.2); }
+.stat-big { font-size: 36px; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 8px; }
+.stat-label { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 .badge-blue { background: var(--blue-50); color: var(--primary); }
-.badge-green { background: var(--green-light); color: var(--green-dark); }
-.badge-red { background: #FFEAEA; color: var(--red); }
-
-/* ── Insight bar ── */
 .insight-bar {
-  margin-top: 24px;
-  padding: 18px 24px;
-  border-radius: 12px;
+  margin-top: 24px; padding: 18px 24px; border-radius: 12px;
   background: linear-gradient(135deg, var(--blue-50) 0%, rgba(201,222,254,0.5) 100%);
-  border-left: 4px solid var(--primary);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--charcoal);
-  line-height: 1.6;
+  border-left: 4px solid var(--primary); font-size: 14px; font-weight: 500;
+  color: var(--charcoal); line-height: 1.6;
 }
-
-.insight-bar.green {
-  background: linear-gradient(135deg, var(--green-light) 0%, rgba(217,255,230,0.5) 100%);
-  border-left-color: var(--green);
-  color: var(--green-dark);
-}
-
-/* ── Dual panels ── */
-.dual-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 24px;
-}
-
-.panel {
-  border-radius: 16px;
-  padding: 28px;
-  position: relative;
-  overflow: hidden;
-}
-
-.panel-blue {
-  background: linear-gradient(135deg, var(--blue-50) 0%, rgba(201,222,254,0.3) 100%);
-  border: 1px solid rgba(0,102,255,0.12);
-}
-
-.panel-green {
-  background: linear-gradient(135deg, var(--green-light) 0%, rgba(217,255,230,0.3) 100%);
-  border: 1px solid rgba(0,150,50,0.12);
-}
-
-.panel-header {
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 20px;
-}
-
+.dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.panel { border-radius: 16px; padding: 28px; position: relative; overflow: hidden; }
+.panel-blue { background: linear-gradient(135deg, var(--blue-50) 0%, rgba(201,222,254,0.3) 100%); border: 1px solid rgba(0,102,255,0.12); }
+.panel-dark { background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%); border: 1px solid rgba(0,21,54,0.1); }
+.panel-header { display: inline-block; padding: 6px 16px; border-radius: 8px; font-size: 14px; font-weight: 700; color: white; margin-bottom: 20px; }
 .panel-header.blue { background: var(--primary); }
-.panel-header.green { background: var(--green); }
-
-/* ── List items ── */
-.list-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-dark);
-}
-
-.list-item .dot {
-  flex-shrink: 0;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--primary);
-  margin-top: 7px;
-}
-
-.list-item .dot.green { background: var(--green); }
-
-/* ── Number circle ── */
+.panel-header.dark { background: var(--dark); }
+.list-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 14px; line-height: 1.6; color: var(--text-dark); }
+.list-item .dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 7px; }
+.list-item .dot.dark { background: var(--dark); }
 .num-circle {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary) 0%, #3385FF 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 700;
-  flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
 }
-
-/* ── Timeline ── */
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: 24px;
-  position: relative;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 22px; left: 5%; right: 5%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary), var(--green), var(--primary-dark), var(--charcoal));
-  border-radius: 2px;
-  z-index: 0;
-}
-
-.timeline-item {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-}
-
-.timeline-dot {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  margin: 0 auto 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: white;
-  box-shadow: 0 4px 16px rgba(0,102,255,0.3);
-}
-
-.timeline-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-  border: 1px solid rgba(0,102,255,0.08);
-}
-
-/* ── Metric row ── */
-.metric-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.metric-card {
-  background: white;
-  border-radius: 14px;
-  padding: 24px;
-  border: 1px solid rgba(0,102,255,0.08);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  position: relative;
-  overflow: hidden;
-}
-
-.metric-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 4px; height: 100%;
-  background: var(--primary);
-}
-
-.metric-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 4px;
-}
-
-.metric-value {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--text-dark);
-  margin-bottom: 4px;
-}
-
-.metric-change {
-  font-size: 13px;
-  font-weight: 600;
-}
-.metric-change.up { color: var(--green); }
-.metric-change.neutral { color: var(--primary); }
-
-.metric-note {
-  font-size: 12px;
-  color: var(--text-light);
-  margin-top: 6px;
-}
-
-/* ── Bar chart (CSS) ── */
-.bar-chart {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.bar-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.bar-label {
-  width: 150px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-dark);
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.bar-track {
-  flex: 1;
-  height: 28px;
-  background: var(--blue-50);
-  border-radius: 14px;
-  overflow: hidden;
-  position: relative;
-}
-
-.bar-fill {
-  height: 100%;
-  border-radius: 14px;
-  background: linear-gradient(90deg, var(--primary), #3385FF);
-  transition: width 1s ease;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  color: white;
-}
-
-/* ── Column chart (CSS) ── */
-.col-chart {
-  display: flex;
-  align-items: flex-end;
-  gap: 20px;
-  margin-top: 20px;
-  height: 240px;
-  padding-bottom: 30px;
-  border-bottom: 2px solid var(--blue-50);
-  position: relative;
-}
-
-.col-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  height: 100%;
-  justify-content: flex-end;
-}
-
-.col-bar {
-  width: 100%;
-  max-width: 80px;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(180deg, var(--primary) 0%, #3385FF 100%);
-  transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-}
-
-.col-bar.highlight {
-  background: linear-gradient(180deg, #0054D1 0%, var(--primary) 100%);
-  box-shadow: 0 -4px 20px rgba(0,102,255,0.3);
-}
-
-.col-value {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.col-label {
-  font-size: 12px;
-  color: var(--text-light);
-  text-align: center;
-  position: absolute;
-  bottom: -30px;
-  width: 120%;
-  left: -10%;
-}
-
-/* ── Allocation ── */
-.alloc-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(0,102,255,0.06);
-}
-
-.alloc-pct {
-  width: 56px; height: 56px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--primary) 0%, #3385FF 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.alloc-info h4 {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-dark);
-  margin-bottom: 2px;
-}
-
-.alloc-info p {
-  font-size: 13px;
-  color: var(--text-mid);
-  line-height: 1.4;
-}
-
-/* ── CEO section ── */
-.ceo-layout {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 32px;
-  margin-top: 24px;
-}
-
-.ceo-photo {
-  background: linear-gradient(135deg, var(--blue-50) 0%, var(--blue-100) 100%);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  text-align: center;
-}
-
-.ceo-avatar {
-  width: 120px; height: 120px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary) 0%, #3385FF 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-  font-size: 40px;
-  color: white;
-  box-shadow: 0 8px 32px rgba(0,102,255,0.25);
-}
-
-.ceo-details {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.cred-section {
-  border-radius: 12px;
-  padding: 16px 20px;
-}
-
-.cred-section h4 {
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 10px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid;
-}
-
-.cred-section ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cred-section li {
-  font-size: 13.5px;
-  line-height: 1.5;
-  padding-left: 16px;
-  position: relative;
-}
-
-.cred-section li::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 8px;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-}
-
-/* ── Artist Grid ── */
-.artist-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.artist-item {
-  padding: 8px 14px;
-  background: var(--blue-50);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--charcoal);
-  transition: background 0.2s;
-}
-
-.artist-item:hover {
-  background: var(--blue-100);
-}
-
-/* ── Advantage items ── */
-.adv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.adv-card {
-  display: flex;
-  gap: 16px;
-  background: white;
-  border-radius: 14px;
-  padding: 24px;
-  border: 1px solid rgba(0,102,255,0.08);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.adv-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(0,102,255,0.1);
-}
-
-/* ── Navigation ── */
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; position: relative; }
+.timeline::before { content: ''; position: absolute; top: 22px; left: 5%; right: 5%; height: 3px; background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--primary-dark), var(--charcoal)); border-radius: 2px; z-index: 0; }
+.timeline-item { position: relative; z-index: 1; text-align: center; }
+.timeline-dot { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; box-shadow: 0 4px 16px rgba(0,102,255,0.3); }
+.timeline-card { background: white; border-radius: 12px; padding: 20px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(0,102,255,0.08); }
+.metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+.metric-card { background: white; border-radius: 14px; padding: 24px; border: 1px solid rgba(0,102,255,0.08); box-shadow: 0 2px 12px rgba(0,0,0,0.04); position: relative; overflow: hidden; }
+.metric-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); }
+.metric-label { font-size: 12px; font-weight: 500; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.metric-value { font-size: 28px; font-weight: 900; color: var(--text-dark); margin-bottom: 4px; }
+.metric-change { font-size: 13px; font-weight: 600; color: var(--primary); }
+.metric-note { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+.bar-chart { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.bar-row { display: flex; align-items: center; gap: 12px; }
+.bar-label { width: 150px; font-size: 13px; font-weight: 500; color: var(--text-dark); text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: var(--blue-50); border-radius: 14px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 14px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 12px; font-weight: 700; color: white; }
+.col-chart { display: flex; flex-direction: column; margin-top: 20px; }
+.col-bars { display: flex; align-items: flex-end; gap: 20px; height: 200px; border-bottom: 2px solid var(--blue-50); }
+.col-labels { display: flex; gap: 20px; padding-top: 8px; }
+.col-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.col-bar { width: 100%; max-width: 80px; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%); transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.col-bar.highlight { background: linear-gradient(180deg, var(--dark) 0%, var(--primary) 100%); box-shadow: 0 -4px 20px rgba(0,102,255,0.3); }
+.col-value { font-size: 14px; font-weight: 700; color: var(--primary); }
+.col-label-item { flex: 1; text-align: center; font-size: 11px; color: var(--text-light); line-height: 1.4; }
+.alloc-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,102,255,0.06); }
+.alloc-pct { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+.alloc-info h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+.alloc-info p { font-size: 13px; color: var(--text-mid); line-height: 1.4; }
+.artist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.artist-item { padding: 8px 14px; background: var(--blue-50); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--charcoal); transition: background 0.2s; }
+.artist-item:hover { background: var(--blue-100); }
+.adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
+.adv-card { display: flex; gap: 16px; background: white; border-radius: 14px; padding: 24px; border: 1px solid rgba(0,102,255,0.08); box-shadow: 0 2px 12px rgba(0,0,0,0.04); transition: transform 0.3s, box-shadow 0.3s; }
+.adv-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,102,255,0.1); }
+.partner-section { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.partner-card { background: white; border-radius: 12px; padding: 16px 20px; border: 1px solid rgba(0,102,255,0.08); border-left: 4px solid var(--primary); }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.team-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid rgba(0,102,255,0.08); border-top: 3px solid var(--primary); text-align: center; }
+.team-card h4 { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.team-card p { font-size: 12px; color: var(--text-mid); line-height: 1.5; }
+.returns-list { display: flex; flex-direction: column; gap: 10px; }
+.return-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--charcoal); font-weight: 500; }
+.return-check { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.closing-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.closing-stat { text-align: center; }
+.closing-stat .value { font-size: 36px; font-weight: 900; background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+.closing-stat .label { font-size: 13px; color: rgba(158,197,255,0.8); }
+.side-line { position: absolute; right: 0; top: 0; width: 6px; height: 100%; background: linear-gradient(180deg, var(--primary) 0%, transparent 100%); }
 .nav-controls {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  z-index: 100;
-  background: rgba(0,21,54,0.8);
-  backdrop-filter: blur(20px);
-  padding: 10px 24px;
-  border-radius: 50px;
-  border: 1px solid rgba(0,102,255,0.2);
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px; z-index: 100;
+  background: rgba(0,21,54,0.8); backdrop-filter: blur(20px);
+  padding: 10px 24px; border-radius: 50px; border: 1px solid rgba(0,102,255,0.2);
 }
-
-.nav-btn {
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  font-size: 18px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  transition: background 0.2s;
-}
-
+.nav-btn { background: none; border: none; color: white; cursor: pointer; font-size: 18px; padding: 6px 12px; border-radius: 8px; transition: background 0.2s; }
 .nav-btn:hover { background: rgba(0,102,255,0.3); }
-
-.nav-progress {
-  display: flex;
-  gap: 4px;
-}
-
-.nav-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  transition: all 0.3s;
-  cursor: pointer;
-}
-
-.nav-dot.active {
-  background: var(--primary);
-  width: 24px;
-  border-radius: 4px;
-}
-
-/* ── Closing stats ── */
-.closing-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 48px;
-}
-
-.closing-stat {
-  text-align: center;
-}
-
-.closing-stat .value {
-  font-size: 36px;
-  font-weight: 900;
-  background: linear-gradient(135deg, #3385FF 0%, #0066FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 4px;
-}
-
-.closing-stat .label {
-  font-size: 13px;
-  color: rgba(158,197,255,0.8);
-}
-
-/* ── Quote box ── */
-.quote-box {
-  margin-top: 16px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--blue-50) 0%, rgba(201,222,254,0.3) 100%);
-  border-left: 4px solid var(--primary);
-  font-size: 14px;
-  font-weight: 500;
-  font-style: italic;
-  color: var(--charcoal);
-  line-height: 1.6;
-}
-
-/* ── Team cards ── */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.team-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  border: 1px solid rgba(0,102,255,0.08);
-  border-top: 3px solid var(--primary);
-  text-align: center;
-}
-
-.team-card h4 {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
-
-.team-card p {
-  font-size: 12px;
-  color: var(--text-mid);
-  line-height: 1.5;
-}
-
-/* ── Returns list ── */
-.returns-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.return-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--green-dark);
-  font-weight: 500;
-}
-
-.return-check {
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  background: var(--green);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  flex-shrink: 0;
-}
-
-/* ── Animate on active ── */
-.slide.active .fade-up {
-  animation: fadeUp 0.6s ease forwards;
-}
-
+.nav-progress { display: flex; gap: 4px; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: all 0.3s; cursor: pointer; }
+.nav-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+.fade-up { opacity: 0; }
+.slide.active .fade-up { animation: fadeUp 0.6s ease forwards; }
 .slide.active .fade-up-1 { animation-delay: 0.1s; }
 .slide.active .fade-up-2 { animation-delay: 0.2s; }
 .slide.active .fade-up-3 { animation-delay: 0.3s; }
 .slide.active .fade-up-4 { animation-delay: 0.4s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.story-highlight {
+  font-size: 22px; font-weight: 300; line-height: 1.8; color: var(--text-mid);
+  max-width: 800px; margin-top: 20px;
+}
+.story-highlight strong { color: var(--primary); font-weight: 700; }
+.story-highlight em { color: var(--dark); font-style: normal; font-weight: 700; }
+
+.ceo-team-layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; margin-top: 20px; }
+.ceo-photo-card {
+  border-radius: 20px; overflow: hidden; position: relative;
+  box-shadow: 0 8px 32px rgba(0,102,255,0.15);
+}
+.ceo-photo-card img { width: 100%; height: 280px; object-fit: cover; object-position: center top; display: block; }
+.ceo-info-below { padding: 16px; text-align: center; background: linear-gradient(135deg, var(--blue-50), white); }
+.ceo-right { display: flex; flex-direction: column; gap: 12px; }
+.cred-row { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; background: var(--light-bg); border-radius: 8px; border-left: 3px solid var(--primary); }
+.cred-row strong { font-size: 12px; color: var(--primary); min-width: 60px; flex-shrink: 0; }
+.cred-row span { font-size: 13px; color: var(--text-dark); line-height: 1.5; }
+
+.photo-strip {
+  display: flex; gap: 12px; margin-top: 20px; overflow: hidden; border-radius: 12px;
+}
+.photo-strip img {
+  height: 120px; flex: 1; object-fit: cover; border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+.photo-strip img:hover { transform: scale(1.05); }
+
+.cover-bg-img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.15; z-index: 0; pointer-events: none;
 }
 
-.fade-up { opacity: 0; }
-
-/* ── Side decorative line ── */
-.side-line {
-  position: absolute;
-  right: 0; top: 0;
-  width: 6px; height: 100%;
-  background: linear-gradient(180deg, var(--primary) 0%, transparent 100%);
+.portfolio-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
 }
-
-/* ── Global partner cards ── */
-.partner-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.partner-card {
-  background: white;
-  border-radius: 12px;
-  padding: 16px 20px;
+.portfolio-img {
+  width: 100%; height: 180px; object-fit: cover; border-radius: 12px;
   border: 1px solid rgba(0,102,255,0.08);
-  border-left: 4px solid;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+.portfolio-img:hover { transform: scale(1.02); }
+
+.process-flow {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px;
+}
+.process-step { text-align: center; position: relative; }
+.process-step img {
+  width: 100%; height: 100px; object-fit: contain; border-radius: 12px;
+  background: white; padding: 8px; border: 1px solid rgba(0,102,255,0.08);
+  margin-bottom: 10px;
+}
+.process-step h4 { font-size: 14px; color: var(--primary); margin-bottom: 4px; }
+.process-step p { font-size: 12px; color: var(--text-mid); line-height: 1.4; }
+.process-arrow {
+  position: absolute; right: -16px; top: 50px;
+  color: var(--primary); font-size: 18px; font-weight: 700; z-index: 2;
 }
 
-/* ── Print-friendly (Cmd+P → PDF) ── */
+.photo-card-img {
+  width: 100%; height: 100px; object-fit: cover; border-radius: 10px;
+  margin-bottom: 14px; border: 1px solid rgba(0,102,255,0.15);
+}
+
 @media print {
-  @page {
-    size: 13.333in 7.5in landscape;
-    margin: 0;
-  }
-
-  body {
-    overflow: visible;
-    background: white;
-  }
-
-  .deck {
-    width: auto;
-    height: auto;
-    position: static;
-  }
-
+  @page { size: 13.333in 7.5in landscape; margin: 0; }
+  body { overflow: visible; background: white; }
+  .deck { width: auto; height: auto; position: static; }
   .nav-controls { display: none !important; }
-
   .slide {
-    position: relative !important;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-    width: 13.333in;
-    height: 7.5in;
-    page-break-after: always;
-    page-break-inside: avoid;
-    break-after: page;
-    break-inside: avoid;
-    overflow: hidden;
+    position: relative !important; opacity: 1 !important;
+    transform: none !important; pointer-events: auto !important;
+    width: 13.333in; height: 7.5in;
+    page-break-after: always; page-break-inside: avoid;
+    break-after: page; break-inside: avoid; overflow: hidden;
   }
-
-  .slide:last-child {
-    page-break-after: auto;
-  }
-
-  .fade-up {
-    opacity: 1 !important;
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .slide-num {
-    position: absolute;
-    bottom: 18px;
-    right: 30px;
-  }
-
-  .card:hover, .adv-card:hover {
-    transform: none;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  }
+  .slide:last-child { page-break-after: auto; }
+  .fade-up { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .card:hover, .adv-card:hover { transform: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 }
 </style>
 </head>
 <body>
-
 <div class="deck" id="deck">
 
-<!-- ════════════════════════════════════════ SLIDE 1: COVER ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 1: COVER ═══ -->
 <div class="slide bg-dark active" data-slide="0">
-  <div class="side-line"></div>
-  <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
-  <h1 class="fade-up fade-up-2" style="font-size:52px; margin-bottom:20px;">
-    바이닐 레코드의 미래를<br>프레싱하다
-  </h1>
-  <p class="subtitle fade-up fade-up-3" style="font-size:20px; margin-bottom:48px;">
-    고품질 LP 프레싱 &times; 글로벌 PVC 소재 수출
-  </p>
-  <div style="display:flex; gap:12px; flex-wrap:wrap;" class="fade-up fade-up-4">
-    <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">2026 경기 레벨업 프로그램</span>
-    <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">시드 투자 IR</span>
+  <img src="impression-04.jpeg" alt="" class="cover-bg-img">
+  <div class="side-line" style="z-index:1;"></div>
+  <div style="position:relative; z-index:1;">
+    <div style="margin-bottom:20px;">
+      <img src="champion-logo-white.svg" alt="Champion Pressing" style="height:56px; opacity:0.9;" onerror="this.style.display='none'">
+    </div>
+    <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
+    <h1 class="fade-up fade-up-2" style="font-size:52px; margin-bottom:20px;">
+      바이닐 레코드의 미래를<br>프레싱하다
+    </h1>
+    <p class="subtitle fade-up fade-up-3" style="font-size:20px; margin-bottom:48px;">
+      아티스트들이 선택한 대표 LP 프레싱 기업 &times; 글로벌 프리미엄 PVC 소재 수출
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;" class="fade-up fade-up-4">
+      <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">2026 경기 레벨업 프로그램</span>
+      <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">시드 투자 IR</span>
+    </div>
   </div>
-  <div style="position:absolute; bottom:60px; left:80px; display:flex; gap:24px; align-items:center;" class="fade-up fade-up-4">
+  <div style="position:absolute; bottom:60px; left:80px; display:flex; gap:24px; align-items:center; z-index:1;" class="fade-up fade-up-4">
     <span style="color:rgba(158,197,255,0.6); font-size:14px;">(주)챔피언프레싱</span>
     <span style="color:rgba(158,197,255,0.3);">|</span>
     <span style="color:rgba(158,197,255,0.6); font-size:14px;">Since 2021</span>
     <span style="color:rgba(158,197,255,0.3);">|</span>
     <span style="color:rgba(158,197,255,0.6); font-size:14px;">경기도 남양주시</span>
   </div>
-  <div class="slide-num">1 / 15</div>
+  <div class="slide-num" style="z-index:1;">1 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 2: 시장 기회 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 2: WHY NOW ═══ -->
 <div class="slide bg-white" data-slide="1">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">MARKET OPPORTUNITY</div>
-  <h2 class="fade-up fade-up-1">시장 기회</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">글로벌 바이닐 시장은 19년 연속 성장 중이며, 아시아가 물리매체 매출의 45.1%를 차지하는 핵심 성장 동력입니다.</p>
+  <div class="section-label fade-up fade-up-1">WHY NOW</div>
+  <h2 class="fade-up fade-up-1">왜 지금, 바이닐인가</h2>
+  <p class="story-highlight fade-up fade-up-2">
+    바이닐은 <strong>19년 연속 성장</strong>하는 유일한 물리 매체입니다.<br>
+    CD와 카세트가 사라지는 동안, LP는 <strong>Gen Z의 수집 문화</strong>와 만나<br>
+    연간 <em>4,790만장</em>이 팔리는 프리미엄 시장으로 부상했습니다.
+  </p>
 
-  <div class="card-grid grid-3 fade-up fade-up-3">
+  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:28px;">
     <div class="card">
       <div class="card-accent"></div>
       <div class="stat-big">4,790만장</div>
@@ -989,94 +316,139 @@ h3 {
       <div class="stat-label">아시아 물리매체 매출 비중<br>글로벌 최대 시장 (IFPI 기준)</div>
     </div>
     <div class="card">
-      <div class="card-accent" style="background:var(--green);"></div>
-      <div class="stat-big" style="color:var(--green);">80%</div>
-      <div class="stat-label">Gen Z·밀레니얼 D2C 구매 비중<br>다문화 구매자 46% 점유</div>
+      <div class="card-accent" style="background:var(--dark);"></div>
+      <div class="stat-big" style="color:var(--dark);">80%</div>
+      <div class="stat-label">Gen Z·밀레니얼 구매 비중<br>K-POP 콜렉터블이 성장 동력</div>
     </div>
   </div>
 
   <div class="insight-bar fade-up fade-up-4">
-    핵심 기회: 아시아 물리매체 $5.2B 시장 &nbsp;|&nbsp; K-POP 수집형 바이닐 = D2C 성장 모델 &nbsp;|&nbsp; 프리미엄 PVC 원재료 공급자 부재
+    그런데 아시아에는 프리미엄 LP를 만들 수 있는 프레싱 공장이 거의 없고, 고품질 PVC 원재료 공급자도 부재합니다. 바로 이 빈자리에 챔피언프레싱이 있습니다.
   </div>
   <div class="slide-num">2 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 3: 아시아 시장 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 3: 아시아 시장 ═══ -->
 <div class="slide bg-white" data-slide="2">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">ASIA MARKET</div>
-  <h2 class="fade-up fade-up-1">아시아 바이닐 시장 기회</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">K-POP 콜렉터블 모델과 슈퍼팬 경제가 아시아 바이닐 시장의 폭발적 성장을 견인합니다.</p>
+  <h2 class="fade-up fade-up-1">아시아 바이닐 시장의 폭발적 기회</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">K-POP 콜렉터블 모델과 슈퍼팬 경제가 아시아 바이닐 시장의 성장을 견인합니다.</p>
 
   <div class="card-grid grid-2x2 fade-up fade-up-3">
     <div class="card" style="border-left:4px solid var(--primary);">
       <h3 style="color:var(--primary);">한국 | Variant Engine</h3>
       <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">K-POP 앨범 콜렉터블 모델이 바이닐 D2C의 템플릿.<br>KATSEYE 스트리밍 2.6B (+566%), 로컬라이제이션 트렌드 가속.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--red);">
-      <h3 style="color:var(--red);">일본 | Anime Pathway</h3>
+    <div class="card" style="border-left:4px solid var(--charcoal);">
+      <h3 style="color:var(--charcoal);">일본 | Anime Pathway</h3>
       <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">애니메이션·J-POP OST 바이닐 수요 급증.<br>콜렉터 시장과 프리미엄 한정판 패키지 강세.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--red);">
-      <h3 style="color:var(--red);">중국 | Superfan Blueprint</h3>
+    <div class="card" style="border-left:4px solid var(--primary-dark);">
+      <h3 style="color:var(--primary-dark);">중국 | Superfan Blueprint</h3>
       <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">슈퍼팬 월 물리매체 지출 $35.30 (미국 $18.50 대비 1.9배).<br>프리미엄 소비자층 확대 중.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--green);">
-      <h3 style="color:var(--green);">인도 | Emerging Frontier</h3>
+    <div class="card" style="border-left:4px solid var(--primary-light);">
+      <h3 style="color:var(--primary);">인도 | Emerging Frontier</h3>
       <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">스트리밍 성장률 +38.9% YoY, 3~5년 내 바이닐 시장 부상.<br>Sircuss Record와 선제적 협업 진행 중.</p>
     </div>
   </div>
 
-  <div class="insight-bar green fade-up fade-up-4">
-    챔피언프레싱의 기회: 아시아 유일의 프리미엄 PVC 소재 & LP 프레싱 역량으로 4개 시장 동시 공략 가능
+  <div class="insight-bar fade-up fade-up-4">
+    챔피언프레싱의 기회: 아시아 대표 프리미엄 PVC 소재 & LP 프레싱 역량으로 4개 시장 동시 공략 가능
   </div>
   <div class="slide-num">3 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 4: 회사 소개 ════════════════════════════════════════ -->
-<div class="slide bg-white" data-slide="3">
-  <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">COMPANY</div>
-  <h2 class="fade-up fade-up-1">회사 소개</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">(주)챔피언프레싱은 대한민국 유일의 프리미엄 바이닐 LP 프레싱 전문 기업입니다.</p>
+<!-- ═══ SLIDE 4: WHY US ═══ -->
+<div class="slide bg-dark" data-slide="3">
+  <div class="side-line"></div>
+  <div class="section-label fade-up fade-up-1">WHY US</div>
+  <h2 class="fade-up fade-up-1" style="color:white; font-size:38px;">왜 챔피언프레싱인가</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:16px; max-width:900px;">
+    150팀 이상의 아티스트가 선택한 대한민국 대표 LP 프레싱 기업, 챔피언프레싱.<br>
+    우리는 LP를 만드는 데서 그치지 않고, LP를 만드는 <strong style="color:#3385FF;">원재료(PVC)</strong>까지 직접 공급합니다.
+  </p>
 
-  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:20px;">
-    <div class="card">
-      <div class="card-accent"></div>
-      <h3 style="color:var(--primary); margin-bottom:8px;">설립</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">2021년 / 경기도 남양주시<br>자본금 2.6억원</p>
+  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:32px;">
+    <div class="card dark">
+      <img src="impression-07.jpeg" alt="프레싱 공장" class="photo-card-img">
+      <h3 style="color:#3385FF; margin-bottom:8px;">대표 프레싱 기업</h3>
+      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        캐나다 Viryl Tech WARMTONE&trade; 자동화 머신 보유.<br>
+        150+ 프로젝트, 10만장+ 생산 완료.
+      </p>
     </div>
-    <div class="card">
-      <div class="card-accent"></div>
-      <h3 style="color:var(--primary); margin-bottom:8px;">설비</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">캐나다 Viryl Tech社<br>WARMTONE&trade; 자동화 프레싱 머신</p>
+    <div class="card dark">
+      <img src="quality-02.jpeg" alt="PVC 원재료" class="photo-card-img">
+      <h3 style="color:#3385FF; margin-bottom:8px;">원재료까지 지배</h3>
+      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        친환경 무납 PVC 컴파운드 자체 개발.<br>
+        프레싱 + 소재 = 수직계열화 경쟁력.
+      </p>
     </div>
-    <div class="card">
-      <div class="card-accent"></div>
-      <h3 style="color:var(--primary); margin-bottom:8px;">실적</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">150+ 프로젝트 / 10만장+ 생산<br>이하이, 박재범, 슈퍼주니어 등</p>
+    <div class="card dark">
+      <img src="impression-03.jpeg" alt="컬러 LP" class="photo-card-img">
+      <h3 style="color:#3385FF; margin-bottom:8px;">글로벌 수출 모델</h3>
+      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        북미·유럽 프레싱 공장에 PVC 소재 수출.<br>
+        2026년 목표 매출 10억원.
+      </p>
     </div>
-    <div class="card">
-      <div class="card-accent" style="background:var(--green);"></div>
-      <h3 style="color:var(--green); margin-bottom:8px;">마스터링</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">마더버드 스튜디오 협업<br>바이닐 전용 마스터링 전문</p>
-    </div>
-    <div class="card">
-      <div class="card-accent" style="background:var(--green);"></div>
-      <h3 style="color:var(--green); margin-bottom:8px;">원스톱</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">주문→마스터링→디자인→프레싱→출고<br>평균 4~8주 풀 프로세스</p>
-    </div>
-    <div class="card">
-      <div class="card-accent" style="background:var(--green);"></div>
-      <h3 style="color:var(--green); margin-bottom:8px;">PVC 수출</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">프리미엄 친환경 PVC 컴파운드<br>북미·유럽 글로벌 수출 사업</p>
-    </div>
+  </div>
+
+  <div style="margin-top:28px; padding:18px 24px; border-radius:12px; background:rgba(0,102,255,0.1); border-left:4px solid var(--primary);" class="fade-up fade-up-4">
+    <p style="font-size:14px; color:rgba(158,197,255,0.9); line-height:1.6;">
+      <strong style="color:white;">핵심 메시지:</strong> LP를 만드는 회사는 많지만, LP의 원재료를 만들면서 동시에 LP를 프레싱하는 기업은 세계적으로도 희소합니다. 이것이 챔피언프레싱의 본질적 경쟁력입니다.
+    </p>
   </div>
   <div class="slide-num">4 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 5: 비즈니스 모델 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 5: 제작 공정 ═══ -->
 <div class="slide bg-white" data-slide="4">
+  <div class="top-bar"></div>
+  <div class="section-label fade-up fade-up-1">PRODUCTION PROCESS</div>
+  <h2 class="fade-up fade-up-1">원스톱 제작 공정</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">마스터링부터 완제품 출하까지, 전 공정을 자사에서 관리합니다.</p>
+
+  <div class="process-flow fade-up fade-up-3">
+    <div class="process-step">
+      <img src="process-01%20L2.jpeg" alt="마스터링">
+      <span class="process-arrow">&#10132;</span>
+      <h4>01 마스터링</h4>
+      <p>마더버드 스튜디오<br>바이닐 전용 마스터링</p>
+    </div>
+    <div class="process-step">
+      <img src="process-02%20L.jpeg" alt="원재료 준비">
+      <span class="process-arrow">&#10132;</span>
+      <h4>02 원재료 준비</h4>
+      <p>자체 PVC 컴파운드<br>20+ 컬러 커스터마이징</p>
+    </div>
+    <div class="process-step">
+      <img src="process-03%20L.jpeg" alt="프레싱 & QC">
+      <span class="process-arrow">&#10132;</span>
+      <h4>03 프레싱 & QC</h4>
+      <p>WARMTONE&trade; 자동화<br>전수 청음 검사</p>
+    </div>
+    <div class="process-step">
+      <img src="process-04%20L.jpeg" alt="패키징 & 출하">
+      <h4>04 패키징 & 출하</h4>
+      <p>인쇄물·슬리브 결합<br>완제품 포장·배송</p>
+    </div>
+  </div>
+
+  <div class="photo-strip fade-up fade-up-4">
+    <img src="about-hero.jpeg" alt="WARMTONE 프레싱 머신 운영">
+    <img src="impression-05.jpeg" alt="프레싱 작업">
+    <img src="impression-02.jpeg" alt="청음 QC 검사">
+    <img src="impression-06.jpeg" alt="프레싱 클로즈업">
+  </div>
+  <div class="slide-num">5 / 15</div>
+</div>
+
+<!-- ═══ SLIDE 6: 비즈니스 모델 ═══ -->
+<div class="slide bg-white" data-slide="5">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">BUSINESS MODEL</div>
   <h2 class="fade-up fade-up-1">비즈니스 모델</h2>
@@ -1091,20 +463,20 @@ h3 {
       <div class="list-item"><span class="dot"></span>장당 매출단가 ~14,800원 / 연 26,000장+</div>
       <div class="list-item"><span class="dot"></span>국내 프리미엄 LP시장 독보적 포지션</div>
     </div>
-    <div class="panel panel-green">
-      <div class="panel-header green">ENGINE 2 &nbsp;|&nbsp; 글로벌 PVC 소재 수출</div>
-      <div class="list-item"><span class="dot green"></span>프리미엄 오디오급 PVC 컴파운드 수출</div>
-      <div class="list-item"><span class="dot green"></span>친환경 무납(Lead-Free) 소재 차별화</div>
-      <div class="list-item"><span class="dot green"></span>북미·유럽 프레싱 공장 B2B 납품</div>
-      <div class="list-item"><span class="dot green"></span>경쟁사 대비 11~15% 가격 경쟁력</div>
-      <div class="list-item"><span class="dot green"></span>2026 목표: $2M (약 27억원) 매출</div>
+    <div class="panel panel-dark">
+      <div class="panel-header dark">ENGINE 2 &nbsp;|&nbsp; 글로벌 PVC 소재 수출</div>
+      <div class="list-item"><span class="dot dark"></span>프리미엄 오디오급 PVC 컴파운드 수출</div>
+      <div class="list-item"><span class="dot dark"></span>친환경 무납(Lead-Free) 소재 차별화</div>
+      <div class="list-item"><span class="dot dark"></span>북미·유럽 프레싱 공장 B2B 납품</div>
+      <div class="list-item"><span class="dot dark"></span>경쟁사 대비 11~15% 가격 경쟁력</div>
+      <div class="list-item"><span class="dot dark"></span>2026 목표: 10억원 매출</div>
     </div>
   </div>
-  <div class="slide-num">5 / 15</div>
+  <div class="slide-num">6 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 6: 경쟁 우위 ════════════════════════════════════════ -->
-<div class="slide bg-white" data-slide="5">
+<!-- ═══ SLIDE 7: 경쟁 우위 ═══ -->
+<div class="slide bg-white" data-slide="6">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">COMPETITIVE EDGE</div>
   <h2 class="fade-up fade-up-1">경쟁 우위</h2>
@@ -1118,7 +490,7 @@ h3 {
       </div>
     </div>
     <div class="adv-card">
-      <div class="num-circle" style="background:linear-gradient(135deg, var(--green) 0%, #00BF40 100%);">02</div>
+      <div class="num-circle" style="background:linear-gradient(135deg, var(--charcoal) 0%, var(--primary-dark) 100%);">02</div>
       <div>
         <h3 style="margin-bottom:6px;">친환경 소재</h3>
         <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">납(Lead) 완전 제거 무독성 제품.<br>RoHS/REACH 국제 환경 규제 기준 충족.</p>
@@ -1132,55 +504,76 @@ h3 {
       </div>
     </div>
     <div class="adv-card">
-      <div class="num-circle" style="background:linear-gradient(135deg, var(--green) 0%, #00BF40 100%);">04</div>
+      <div class="num-circle" style="background:linear-gradient(135deg, var(--charcoal) 0%, var(--primary-dark) 100%);">04</div>
       <div>
         <h3 style="margin-bottom:6px;">커스텀 컬러링</h3>
         <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">20+ 표준 컬러 즉시 공급.<br>맞춤형 컬러 2주 내 제작 / 톤 단위 주문 가능.</p>
       </div>
     </div>
   </div>
-  <div class="slide-num">6 / 15</div>
-</div>
-
-<!-- ════════════════════════════════════════ SLIDE 7: 대표이사 역량 ════════════════════════════════════════ -->
-<div class="slide bg-white" data-slide="6">
-  <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">CEO</div>
-  <h2 class="fade-up fade-up-1">대표이사 역량</h2>
-
-  <div class="ceo-layout fade-up fade-up-3">
-    <div class="ceo-photo">
-      <div class="ceo-avatar">JY</div>
-      <h3 style="font-size:18px; margin-bottom:4px;">김지용</h3>
-      <p style="font-size:13px; color:var(--primary); font-weight:600;">CEO & Founder</p>
-      <p style="font-size:12px; color:var(--text-mid); margin-top:8px; line-height:1.5;">명지대학교 미래융합대학<br>미디어앤아트테크놀로지학과<br>겸임교수</p>
-    </div>
-    <div class="ceo-details">
-      <div class="cred-section" style="background:var(--blue-50);">
-        <h4 style="color:var(--charcoal); border-bottom-color:var(--charcoal);">학력</h4>
-        <ul>
-          <li style="color:var(--text-dark);">성균관대학교 경제학과 학사 졸업</li>
-          <li style="color:var(--text-dark);">상명대학교 대학원 뮤직테크놀로지학과 석사 졸업</li>
-        </ul>
-      </div>
-      <div class="cred-section" style="background:rgba(0,102,255,0.05);">
-        <h4 style="color:var(--primary); border-bottom-color:var(--primary);">핵심 경력</h4>
-        <ul>
-          <li style="color:var(--text-dark);">마스터링 엔지니어 | 대중음악 1,000곡+ 참여</li>
-          <li style="color:var(--text-dark);">글로벌 게임사 사운드 협업: 시프트업(SHIFT UP), 쿠로게임즈(Kuro Games)</li>
-          <li style="color:var(--text-dark);">2021년 (주)챔피언프레싱 창업 | 국내 LP 프레싱 시장 개척</li>
-        </ul>
-      </div>
-      <div class="quote-box">
-        "바이닐의 매력을 세계에 전달하고, 친환경 PVC로 글로벌 음반 제조 산업의 판도를 바꾸겠습니다."
-      </div>
-    </div>
-  </div>
   <div class="slide-num">7 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 8: 협업 파트너 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 8: 대표 & 팀 ═══ -->
 <div class="slide bg-white" data-slide="7">
+  <div class="top-bar"></div>
+  <div class="section-label fade-up fade-up-1">TEAM</div>
+  <h2 class="fade-up fade-up-1">대표 & 팀</h2>
+
+  <div class="ceo-team-layout fade-up fade-up-2">
+    <div>
+      <div class="ceo-photo-card">
+        <img src="prof_ed.jpeg" alt="김지용 대표">
+        <div class="ceo-info-below">
+          <div style="font-size:18px; font-weight:700; color:var(--text-dark);">김지용</div>
+          <div style="font-size:13px; color:var(--primary); font-weight:600;">CEO & Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="ceo-right">
+      <div class="cred-row">
+        <strong>학력</strong>
+        <span>성균관대 경제학 학사 / 상명대 뮤직테크놀로지 석사</span>
+      </div>
+      <div class="cred-row">
+        <strong>경력</strong>
+        <span>마스터링 엔지니어 (대중음악 1,000곡+) / 글로벌 게임사 사운드 협업 (시프트업, 쿠로게임즈)</span>
+      </div>
+      <div class="cred-row">
+        <strong>교육</strong>
+        <span>명지대학교 미래융합대학 미디어앤아트테크놀로지학과 겸임교수</span>
+      </div>
+      <div class="cred-row">
+        <strong style="color:var(--charcoal);">창업</strong>
+        <span>2021년 (주)챔피언프레싱 설립 — 국내 LP 프레싱 시장 개척</span>
+      </div>
+
+      <div style="font-size:15px; font-weight:700; color:var(--text-dark); margin-top:8px;">팀 구성 (6명)</div>
+      <div class="team-grid" style="margin-top:8px;">
+        <div class="team-card">
+          <h4>생산팀</h4>
+          <p>프레싱 운영 · QC<br>WARMTONE&trade; 전문</p>
+        </div>
+        <div class="team-card">
+          <h4>마스터링</h4>
+          <p>마더버드 스튜디오<br>바이닐 전용</p>
+        </div>
+        <div class="team-card">
+          <h4>영업/기획</h4>
+          <p>B2B 국내외 영업<br>딜러십·전시회</p>
+        </div>
+        <div class="team-card">
+          <h4>경영지원</h4>
+          <p>재무·물류·수출<br>법인 설립 준비</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">8 / 15</div>
+</div>
+
+<!-- ═══ SLIDE 9: 트랙레코드 ═══ -->
+<div class="slide bg-white" data-slide="8">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">TRACK RECORD</div>
   <h2 class="fade-up fade-up-1">협업 파트너 & 트랙레코드</h2>
@@ -1190,75 +583,49 @@ h3 {
     <span class="badge badge-blue">K-POP·인디·글로벌 전 장르</span>
   </p>
 
-  <div style="margin-top:20px;" class="fade-up fade-up-3">
-    <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">주요 협업 아티스트</h3>
-    <div class="artist-grid">
-      <div class="artist-item">이하이 (LEE HI)</div>
-      <div class="artist-item">박재범 (Jay Park)</div>
-      <div class="artist-item">슈퍼주니어 (Super Junior)</div>
-      <div class="artist-item">그레이 (GRAY)</div>
-      <div class="artist-item">코스믹 보이 (Cosmic Boy)</div>
-      <div class="artist-item">수민, 슬롬 (SUMIN, SLOM)</div>
-      <div class="artist-item">키드밀리 (Kid Milli)</div>
-      <div class="artist-item">오케이션 (Okasian)</div>
-      <div class="artist-item">그루비룸 (GroovyRoom)</div>
-      <div class="artist-item">우원재 (Woo Won Jae)</div>
-      <div class="artist-item">문수진 (Moon Sujin)</div>
-      <div class="artist-item">기리보이 (Giriboy)</div>
-      <div class="artist-item">오왼 (Owen)</div>
-      <div class="artist-item">TOIL</div>
-      <div class="artist-item">Lil Moshpit</div>
-    </div>
-  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px;" class="fade-up fade-up-3">
+    <div>
+      <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">주요 협업 아티스트</h3>
+      <div class="artist-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="artist-item">이하이 (LEE HI)</div>
+        <div class="artist-item">박재범 (Jay Park)</div>
+        <div class="artist-item">슈퍼주니어</div>
+        <div class="artist-item">그레이 (GRAY)</div>
+        <div class="artist-item">코스믹 보이</div>
+        <div class="artist-item">수민, 슬롬</div>
+        <div class="artist-item">키드밀리</div>
+        <div class="artist-item">오케이션</div>
+        <div class="artist-item">그루비룸</div>
+        <div class="artist-item">우원재</div>
+        <div class="artist-item">문수진</div>
+        <div class="artist-item">기리보이</div>
+      </div>
 
-  <div class="partner-section fade-up fade-up-4" style="margin-top:16px;">
-    <div class="partner-card" style="border-left-color:var(--green);">
-      <h3 style="font-size:14px; color:var(--green);">인도 | Sircuss Record</h3>
-      <p style="font-size:12px; color:var(--text-mid); margin-top:4px;">인도 프리미엄 레코드 레이블과 LP 제작 협업 진행</p>
+      <div class="partner-section fade-up fade-up-4" style="margin-top:12px;">
+        <div class="partner-card">
+          <h3 style="font-size:13px; color:var(--primary);">인도 Sircuss Record</h3>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:2px;">인도 프리미엄 LP 제작 협업</p>
+        </div>
+        <div class="partner-card" style="border-left-color:var(--charcoal);">
+          <h3 style="font-size:13px; color:var(--charcoal);">일본 디자이너 컬래버</h3>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:2px;">한정판 바이닐 패키지 협업</p>
+        </div>
+      </div>
     </div>
-    <div class="partner-card" style="border-left-color:var(--red);">
-      <h3 style="font-size:14px; color:var(--red);">일본 | 디자이너 브랜드 컬래버레이션</h3>
-      <p style="font-size:12px; color:var(--text-mid); margin-top:4px;">일본 디자이너 브랜드와 한정판 바이닐 패키지 협업</p>
-    </div>
-  </div>
-  <div class="slide-num">8 / 15</div>
-</div>
-
-<!-- ════════════════════════════════════════ SLIDE 9: 팀 역량 ════════════════════════════════════════ -->
-<div class="slide bg-white" data-slide="8">
-  <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">TEAM</div>
-  <h2 class="fade-up fade-up-1">팀 역량</h2>
-
-  <div class="insight-bar fade-up fade-up-2" style="margin-top:16px; margin-bottom:16px;">
-    <strong style="color:var(--primary);">김지용 대표이사 | CEO & Founder</strong><br>
-    성균관대 경제학 → 상명대 뮤직테크놀로지 석사 &nbsp;|&nbsp; 대중음악 1,000곡+ 마스터링 &nbsp;|&nbsp; 글로벌 게임사 협업 (시프트업, 쿠로게임즈)<br>
-    명지대 겸임교수 (미디어앤아트테크놀로지) &nbsp;|&nbsp; 국내 LP 프레싱 시장 개척자 &nbsp;|&nbsp; 150+ 프로젝트
-  </div>
-
-  <h3 class="fade-up fade-up-3" style="font-size:15px; color:var(--text-dark);">팀 구성 (6명)</h3>
-  <div class="team-grid fade-up fade-up-3">
-    <div class="team-card">
-      <h4>생산팀</h4>
-      <p>프레싱 운영 · QC<br>WARMTONE&trade; 머신 운영 전문</p>
-    </div>
-    <div class="team-card">
-      <h4>마스터링</h4>
-      <p>마더버드 스튜디오 협업<br>바이닐 전용 마스터링</p>
-    </div>
-    <div class="team-card">
-      <h4>영업/기획</h4>
-      <p>B2B 국내외 영업<br>해외 딜러십·전시회</p>
-    </div>
-    <div class="team-card">
-      <h4>경영지원</h4>
-      <p>재무 · 물류 · 수출<br>해외 법인 설립 준비</p>
+    <div>
+      <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">제작 포트폴리오</h3>
+      <div class="portfolio-grid" style="grid-template-columns:1fr 1fr; gap:10px;">
+        <img src="about-01.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:150px;">
+        <img src="about-02.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:150px;">
+        <img src="impression-03.jpeg" alt="테스트 프레스" class="portfolio-img" style="height:120px;">
+        <img src="quality-03.jpeg" alt="품질 검수" class="portfolio-img" style="height:120px;">
+      </div>
     </div>
   </div>
   <div class="slide-num">9 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 10: 로드맵 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 10: 로드맵 ═══ -->
 <div class="slide bg-white" data-slide="9">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">ROADMAP</div>
@@ -1266,7 +633,7 @@ h3 {
 
   <div class="timeline fade-up fade-up-3">
     <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--primary), #3385FF);">P1</div>
+      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--primary), var(--primary-light));">P1</div>
       <div class="timeline-card">
         <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:4px;">2025 Q4</div>
         <h3 style="font-size:15px; margin-bottom:8px;">샘플 수출 시작</h3>
@@ -1274,72 +641,72 @@ h3 {
       </div>
     </div>
     <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--green), #00BF40);">P2</div>
+      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">P2</div>
       <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--green); margin-bottom:4px;">2026 Q1</div>
+        <div style="font-size:11px; font-weight:600; color:var(--primary-dark); margin-bottom:4px;">2026 Q1~Q2</div>
         <h3 style="font-size:15px; margin-bottom:8px;">북미 시장 진입</h3>
         <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">북미 프레싱 공장 계약<br>현지 딜러십 구축</p>
       </div>
     </div>
     <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, #0054D1, var(--primary));">P3</div>
+      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--charcoal), var(--primary-dark));">P3</div>
       <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--primary-dark); margin-bottom:4px;">2026 Q2</div>
+        <div style="font-size:11px; font-weight:600; color:var(--charcoal); margin-bottom:4px;">2026 Q3~Q4</div>
         <h3 style="font-size:15px; margin-bottom:8px;">유럽 시장 확장</h3>
         <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">유럽 메이저 제작사 계약<br>서유럽 유통망 구축</p>
       </div>
     </div>
     <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--charcoal), var(--dark));">P4</div>
+      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--dark), var(--charcoal));">P4</div>
       <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--charcoal); margin-bottom:4px;">2026 H2</div>
-        <h3 style="font-size:15px; margin-bottom:8px;">매출 목표 달성</h3>
-        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">연간 매출 $2M 달성<br>시장 점유율 1% 이상</p>
+        <div style="font-size:11px; font-weight:600; color:var(--dark); margin-bottom:4px;">2027~</div>
+        <h3 style="font-size:15px; margin-bottom:8px;">글로벌 본격 확대</h3>
+        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">PVC 수출 매출 확대<br>아시아 허브 지위 구축</p>
       </div>
     </div>
   </div>
   <div class="slide-num">10 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 11: 재무 현황 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 11: 재무 현황 ═══ -->
 <div class="slide bg-white" data-slide="10">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">FINANCIALS</div>
   <h2 class="fade-up fade-up-1">재무 현황</h2>
   <p class="subtitle fade-up fade-up-2" style="font-size:15px;">
-    <span class="badge badge-green">2025년 흑자전환 달성, 본격 성장 궤도 진입</span>
+    <span class="badge badge-blue">2025년 흑자전환 달성, 본격 성장 궤도 진입</span>
   </p>
 
   <div class="metric-grid fade-up fade-up-3">
     <div class="metric-card">
       <div class="metric-label">매출액</div>
       <div class="metric-value">3.86억원</div>
-      <div class="metric-change up">+32.5%</div>
+      <div class="metric-change">+32.5%</div>
       <div class="metric-note">2024년 2.91억 → 2025년 3.86억</div>
     </div>
-    <div class="metric-card" style="--left-bar:var(--green);">
+    <div class="metric-card">
       <div class="metric-label">당기순이익</div>
       <div class="metric-value">1,299만원</div>
-      <div class="metric-change up">흑자전환</div>
+      <div class="metric-change">흑자전환</div>
       <div class="metric-note">2024년 135만원 → 2025년 1,299만원</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">총자산</div>
       <div class="metric-value">4.06억원</div>
-      <div class="metric-change up">+40.2%</div>
+      <div class="metric-change">+40.2%</div>
       <div class="metric-note">2024년 2.90억 → 2025년 4.06억</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">매출원가율</div>
       <div class="metric-value">91.2%</div>
-      <div class="metric-change neutral">개선 중</div>
+      <div class="metric-change">개선 중</div>
       <div class="metric-note">원가 최적화 및 물량 확대 진행</div>
     </div>
   </div>
   <div class="slide-num">11 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 12: 원가 구조 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 12: 원가 구조 ═══ -->
 <div class="slide bg-white" data-slide="11">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">COST STRUCTURE</div>
@@ -1349,41 +716,29 @@ h3 {
     <div class="panel" style="background:var(--light-bg); border:1px solid rgba(0,102,255,0.08);">
       <div class="panel-header blue">원가 구조 (2025 기준)</div>
       <div class="bar-chart">
-        <div class="bar-row">
-          <div class="bar-label">재료비 (PVC+인쇄물)</div>
-          <div class="bar-track"><div class="bar-fill" style="width:40.7%;">40.7%</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">인건비 (6명)</div>
-          <div class="bar-track"><div class="bar-fill" style="width:36.6%;">36.6%</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">제조원가</div>
-          <div class="bar-track"><div class="bar-fill" style="width:17.1%;">17.1%</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">판관비</div>
-          <div class="bar-track"><div class="bar-fill" style="width:19.1%;">19.1%</div></div>
-        </div>
+        <div class="bar-row"><div class="bar-label">재료비 (PVC+인쇄물)</div><div class="bar-track"><div class="bar-fill" style="width:40.7%;">40.7%</div></div></div>
+        <div class="bar-row"><div class="bar-label">인건비 (6명)</div><div class="bar-track"><div class="bar-fill" style="width:36.6%;">36.6%</div></div></div>
+        <div class="bar-row"><div class="bar-label">제조원가</div><div class="bar-track"><div class="bar-fill" style="width:17.1%;">17.1%</div></div></div>
+        <div class="bar-row"><div class="bar-label">판관비</div><div class="bar-track"><div class="bar-fill" style="width:19.1%;">19.1%</div></div></div>
       </div>
     </div>
-    <div class="panel panel-green">
-      <div class="panel-header green">수익성 개선 전략</div>
+    <div class="panel panel-dark">
+      <div class="panel-header dark">수익성 개선 전략</div>
       <div style="display:flex; flex-direction:column; gap:14px;">
-        <div style="border-left:3px solid var(--green); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--green);">단가 인상</h3>
+        <div style="border-left:3px solid var(--primary); padding-left:14px;">
+          <h3 style="font-size:14px; color:var(--primary);">단가 인상</h3>
           <p style="font-size:13px; color:var(--text-mid);">장당 14,834원 → 17,000원+ (해외향)</p>
         </div>
-        <div style="border-left:3px solid var(--green); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--green);">물량 확대</h3>
+        <div style="border-left:3px solid var(--primary); padding-left:14px;">
+          <h3 style="font-size:14px; color:var(--primary);">물량 확대</h3>
           <p style="font-size:13px; color:var(--text-mid);">연 26,000장 → 50,000장 (BEP 달성)</p>
         </div>
-        <div style="border-left:3px solid var(--green); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--green);">PVC 수출</h3>
-          <p style="font-size:13px; color:var(--text-mid);">$2M 매출 추가 (마진율 10~15%)</p>
+        <div style="border-left:3px solid var(--primary); padding-left:14px;">
+          <h3 style="font-size:14px; color:var(--primary);">PVC 수출</h3>
+          <p style="font-size:13px; color:var(--text-mid);">10억원 매출 추가 (마진율 10~15%)</p>
         </div>
-        <div style="border-left:3px solid var(--green); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--green);">공헌이익률</h3>
+        <div style="border-left:3px solid var(--primary); padding-left:14px;">
+          <h3 style="font-size:14px; color:var(--primary);">공헌이익률</h3>
           <p style="font-size:13px; color:var(--text-mid);">50%로 고정비 흡수 구조 우수</p>
         </div>
       </div>
@@ -1392,7 +747,7 @@ h3 {
   <div class="slide-num">12 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 13: 매출 성장 전망 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 13: 매출 성장 전망 ═══ -->
 <div class="slide bg-white" data-slide="12">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">GROWTH</div>
@@ -1401,54 +756,58 @@ h3 {
   <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:32px; margin-top:20px;" class="fade-up fade-up-3">
     <div>
       <div class="col-chart" id="revenue-chart">
-        <div class="col-item">
-          <div class="col-value">2.91</div>
-          <div class="col-bar" data-height="3.6" style="height:3.6%;"></div>
-          <div class="col-label">2024<br>(실적)</div>
+        <div class="col-bars">
+          <div class="col-item">
+            <div class="col-value">2.91</div>
+            <div class="col-bar" data-height="7.3" style="height:7.3%;"></div>
+          </div>
+          <div class="col-item">
+            <div class="col-value">3.86</div>
+            <div class="col-bar" data-height="9.7" style="height:9.7%;"></div>
+          </div>
+          <div class="col-item">
+            <div class="col-value" style="color:var(--primary-dark); font-weight:900;">14</div>
+            <div class="col-bar highlight" data-height="35" style="height:35%;"></div>
+          </div>
+          <div class="col-item">
+            <div class="col-value">25</div>
+            <div class="col-bar highlight" data-height="62.5" style="height:62.5%;"></div>
+          </div>
+          <div class="col-item">
+            <div class="col-value">40</div>
+            <div class="col-bar highlight" data-height="100" style="height:100%;"></div>
+          </div>
         </div>
-        <div class="col-item">
-          <div class="col-value">3.86</div>
-          <div class="col-bar" data-height="4.8" style="height:4.8%;"></div>
-          <div class="col-label">2025<br>(실적)</div>
-        </div>
-        <div class="col-item">
-          <div class="col-value" style="color:var(--primary-dark); font-weight:900;">30.86</div>
-          <div class="col-bar highlight" data-height="38.6" style="height:38.6%;"></div>
-          <div class="col-label">2026E<br>(LP+PVC)</div>
-        </div>
-        <div class="col-item">
-          <div class="col-value">50.0</div>
-          <div class="col-bar highlight" data-height="62.5" style="height:62.5%;"></div>
-          <div class="col-label">2027E</div>
-        </div>
-        <div class="col-item">
-          <div class="col-value">80.0</div>
-          <div class="col-bar highlight" data-height="100" style="height:100%;"></div>
-          <div class="col-label">2028E</div>
+        <div class="col-labels">
+          <div class="col-label-item">2024<br>실적</div>
+          <div class="col-label-item">2025<br>실적</div>
+          <div class="col-label-item">2026E<br>LP+PVC</div>
+          <div class="col-label-item">2027E</div>
+          <div class="col-label-item">2028E</div>
         </div>
       </div>
-      <p style="text-align:center; font-size:12px; color:var(--text-light); margin-top:36px;">(단위: 억원)</p>
+      <p style="text-align:center; font-size:12px; color:var(--text-light); margin-top:12px;">(단위: 억원)</p>
     </div>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <h3 style="font-size:15px; margin-bottom:4px;">주요 가정</h3>
-      <div style="border-left:3px solid var(--primary); padding-left:14px; padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2026:</strong> LP 프레싱 4억 + PVC 수출 $2M (27억)</p>
+      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2026:</strong> LP 프레싱 4억 + PVC 수출 10억</p>
       </div>
-      <div style="border-left:3px solid var(--primary); padding-left:14px; padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
         <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2027:</strong> PVC 수출 확대, 유럽 시장 본격 진입</p>
       </div>
-      <div style="border-left:3px solid var(--primary); padding-left:14px; padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2028:</strong> 시장점유율 3%+, 연간 성장률 60%</p>
+      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2028:</strong> 아시아 PVC 허브 지위 확립</p>
       </div>
-      <div style="border-left:3px solid var(--green); padding-left:14px; padding:10px 14px; background:var(--green-light); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--green-dark); line-height:1.6;"><strong>장기:</strong> 아시아 최대 PVC 소재 공급업체</p>
+      <div style="border-left:3px solid var(--charcoal); padding:10px 14px; background:#f0f4f8; border-radius:0 8px 8px 0;">
+        <p style="font-size:13px; color:var(--charcoal); line-height:1.6;"><strong>장기:</strong> 아시아 최대 PVC 소재 공급업체</p>
       </div>
     </div>
   </div>
   <div class="slide-num">13 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 14: 투자 유치 ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 14: 투자 유치 ═══ -->
 <div class="slide bg-white" data-slide="13">
   <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">INVESTMENT</div>
@@ -1464,38 +823,26 @@ h3 {
       <h3 style="font-size:15px; margin-bottom:12px;">자금 사용 계획</h3>
       <div class="alloc-row">
         <div class="alloc-pct">40%</div>
-        <div class="alloc-info">
-          <h4>글로벌 영업·마케팅</h4>
-          <p>북미·유럽 딜러십 확보, 전시회 참가, B2B 영업 인프라 구축</p>
-        </div>
+        <div class="alloc-info"><h4>글로벌 영업·마케팅</h4><p>북미·유럽 딜러십 확보, 전시회 참가, B2B 영업 인프라 구축</p></div>
       </div>
       <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, #0054D1, var(--primary));">25%</div>
-        <div class="alloc-info">
-          <h4>생산설비 증설</h4>
-          <p>프레싱 라인 증설, PVC 컴파운딩 설비 보강</p>
-        </div>
+        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">25%</div>
+        <div class="alloc-info"><h4>생산설비 증설</h4><p>프레싱 라인 증설, PVC 컴파운딩 설비 보강</p></div>
       </div>
       <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--green), #00BF40);">20%</div>
-        <div class="alloc-info">
-          <h4>R&D (친환경 PVC)</h4>
-          <p>친환경 소재 R&D, 인증 취득 (RoHS, REACH)</p>
-        </div>
+        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--charcoal), var(--primary-dark));">20%</div>
+        <div class="alloc-info"><h4>R&D (친환경 PVC)</h4><p>친환경 소재 R&D, 인증 취득 (RoHS, REACH)</p></div>
       </div>
       <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--charcoal), var(--dark));">15%</div>
-        <div class="alloc-info">
-          <h4>운영자금</h4>
-          <p>인력 충원, 물류체계 구축, 해외 법인 설립 준비</p>
-        </div>
+        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--dark), var(--charcoal));">15%</div>
+        <div class="alloc-info"><h4>운영자금</h4><p>인력 충원, 물류체계 구축, 해외 법인 설립 준비</p></div>
       </div>
     </div>
-    <div style="background:var(--green-light); border-radius:16px; padding:28px; border-left:4px solid var(--green);">
-      <h3 style="font-size:15px; color:var(--green); margin-bottom:16px;">투자 기대 효과</h3>
+    <div style="background:var(--blue-50); border-radius:16px; padding:28px; border-left:4px solid var(--primary);">
+      <h3 style="font-size:15px; color:var(--primary); margin-bottom:16px;">투자 기대 효과</h3>
       <div class="returns-list">
-        <div class="return-item"><div class="return-check">&#10003;</div>2026년 매출 30억+ (전년비 8배 성장)</div>
-        <div class="return-item"><div class="return-check">&#10003;</div>글로벌 PVC 시장 1% 점유 달성</div>
+        <div class="return-item"><div class="return-check">&#10003;</div>2026년 매출 14억+ (전년비 3.6배 성장)</div>
+        <div class="return-item"><div class="return-check">&#10003;</div>글로벌 PVC 소재 수출 본격 개시</div>
         <div class="return-item"><div class="return-check">&#10003;</div>시리즈A 투자 연계 기반 마련</div>
         <div class="return-item"><div class="return-check">&#10003;</div>아시아 최초 프리미엄 PVC 수출기업</div>
         <div class="return-item"><div class="return-check">&#10003;</div>연간 매출 성장률 60%+ 유지</div>
@@ -1505,44 +852,47 @@ h3 {
   <div class="slide-num">14 / 15</div>
 </div>
 
-<!-- ════════════════════════════════════════ SLIDE 15: CLOSING ════════════════════════════════════════ -->
+<!-- ═══ SLIDE 15: CLOSING ═══ -->
 <div class="slide bg-dark" data-slide="14">
-  <div class="side-line"></div>
-  <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
-  <h1 class="fade-up fade-up-2" style="font-size:48px; margin-bottom:12px;">
-    바이닐의 미래,<br>챔피언이 만듭니다.
-  </h1>
-  <p class="subtitle fade-up fade-up-3" style="font-size:18px;">
-    글로벌 PVC 소재 시장의 게임 체인저가 되겠습니다.
-  </p>
+  <img src="about-hero.jpeg" alt="" class="cover-bg-img" style="opacity:0.1;">
+  <div class="side-line" style="z-index:1;"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
+    <h1 class="fade-up fade-up-2" style="font-size:48px; margin-bottom:12px;">
+      바이닐의 미래,<br>챔피언이 만듭니다.
+    </h1>
+    <p class="subtitle fade-up fade-up-3" style="font-size:18px;">
+      LP를 만드는 기업에서, LP의 원재료를 지배하는 기업으로.
+    </p>
 
-  <div class="closing-stats fade-up fade-up-3">
-    <div class="closing-stat">
-      <div class="value">4,790만장</div>
-      <div class="label">美 바이닐 19년 연속 성장</div>
-    </div>
-    <div class="closing-stat">
-      <div class="value">32.5%</div>
-      <div class="label">매출 성장률 (YoY)</div>
-    </div>
-    <div class="closing-stat">
-      <div class="value">$2M</div>
-      <div class="label">2026 PVC 수출 목표</div>
-    </div>
-    <div class="closing-stat">
-      <div class="value">흑자전환</div>
-      <div class="label">2025년 달성</div>
+    <div class="closing-stats fade-up fade-up-3">
+      <div class="closing-stat">
+        <div class="value">4,790만장</div>
+        <div class="label">美 바이닐 19년 연속 성장</div>
+      </div>
+      <div class="closing-stat">
+        <div class="value">32.5%</div>
+        <div class="label">매출 성장률 (YoY)</div>
+      </div>
+      <div class="closing-stat">
+        <div class="value">10억</div>
+        <div class="label">2026 PVC 수출 목표</div>
+      </div>
+      <div class="closing-stat">
+        <div class="value">흑자전환</div>
+        <div class="label">2025년 달성</div>
+      </div>
     </div>
   </div>
 
-  <div style="position:absolute; bottom:60px; left:80px; right:80px; text-align:center;" class="fade-up fade-up-4">
+  <div style="position:absolute; bottom:60px; left:80px; right:80px; text-align:center; z-index:1;" class="fade-up fade-up-4">
     <div style="width:100%; height:1px; background:linear-gradient(90deg, transparent, rgba(0,102,255,0.4), transparent); margin-bottom:20px;"></div>
     <p style="color:rgba(158,197,255,0.6); font-size:14px;">
       (주)챔피언프레싱 &nbsp;|&nbsp; 경기도 남양주시 &nbsp;|&nbsp; championpressing@gmail.com &nbsp;|&nbsp; 070-8844-2094 &nbsp;|&nbsp; www.championpressing.com
     </p>
     <p style="color:rgba(158,197,255,0.4); font-size:16px; margin-top:12px; font-weight:500;">감사합니다</p>
   </div>
-  <div class="slide-num">15 / 15</div>
+  <div class="slide-num" style="z-index:1;">15 / 15</div>
 </div>
 
 </div>
@@ -1559,81 +909,38 @@ let current = 0;
 const slides = document.querySelectorAll('.slide');
 const total = slides.length;
 const progressContainer = document.getElementById('nav-progress');
-
-// Build progress dots
 for (let i = 0; i < total; i++) {
   const dot = document.createElement('div');
   dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
   dot.onclick = () => goTo(i);
   progressContainer.appendChild(dot);
 }
-
 function goTo(n) {
   if (n < 0 || n >= total) return;
   slides[current].classList.remove('active');
-  // Reset animations
-  slides[current].querySelectorAll('.fade-up').forEach(el => {
-    el.style.opacity = '0';
-    el.style.animation = 'none';
-  });
+  slides[current].querySelectorAll('.fade-up').forEach(el => { el.style.opacity = '0'; el.style.animation = 'none'; });
   current = n;
   slides[current].classList.add('active');
-  // Trigger animations
-  slides[current].querySelectorAll('.fade-up').forEach(el => {
-    el.style.animation = '';
-  });
-  // Update dots
-  document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-    dot.className = 'nav-dot' + (i === current ? ' active' : '');
-  });
+  slides[current].querySelectorAll('.fade-up').forEach(el => { el.style.animation = ''; });
+  document.querySelectorAll('.nav-dot').forEach((dot, i) => { dot.className = 'nav-dot' + (i === current ? ' active' : ''); });
 }
-
 function next() { goTo(current + 1); }
 function prev() { goTo(current - 1); }
-
-// Keyboard navigation
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-    e.preventDefault();
-    next();
-  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-    e.preventDefault();
-    prev();
-  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev(); }
 });
-
-// Touch swipe
 let touchStartX = 0;
 document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
-document.addEventListener('touchend', (e) => {
-  const diff = touchStartX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 50) {
-    diff > 0 ? next() : prev();
-  }
-});
-
-// Animate chart bars on slide 13 enter
+document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); } });
 const observer = new MutationObserver(() => {
   const chartSlide = document.querySelector('[data-slide="12"]');
   if (chartSlide && chartSlide.classList.contains('active')) {
-    chartSlide.querySelectorAll('.col-bar').forEach(bar => {
-      const h = bar.dataset.height;
-      bar.style.height = '0%';
-      setTimeout(() => { bar.style.height = h + '%'; }, 100);
-    });
+    chartSlide.querySelectorAll('.col-bars .col-bar').forEach(bar => { const h = bar.dataset.height; bar.style.height = '0%'; setTimeout(() => { bar.style.height = h + '%'; }, 100); });
   }
 });
-slides.forEach(slide => {
-  observer.observe(slide, { attributes: true, attributeFilter: ['class'] });
-});
-
-// Trigger initial animations
-setTimeout(() => {
-  slides[0].querySelectorAll('.fade-up').forEach(el => {
-    el.style.animation = '';
-  });
-}, 100);
+slides.forEach(slide => { observer.observe(slide, { attributes: true, attributeFilter: ['class'] }); });
+setTimeout(() => { slides[0].querySelectorAll('.fade-up').forEach(el => { el.style.animation = ''; }); }, 100);
 </script>
-
 </body>
 </html>
