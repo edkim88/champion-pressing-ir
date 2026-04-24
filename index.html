@@ -184,14 +184,14 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
 .story-highlight strong { color: var(--primary); font-weight: 700; }
 .story-highlight em { color: var(--dark); font-style: normal; font-weight: 700; }
 
-.ceo-team-layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; margin-top: 20px; }
+.ceo-team-layout { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-top: 20px; }
 .ceo-photo-card {
   border-radius: 20px; overflow: hidden; position: relative;
   box-shadow: 0 8px 32px rgba(0,102,255,0.15);
 }
-.ceo-photo-card img { width: 100%; height: 280px; object-fit: cover; object-position: center top; display: block; }
+.ceo-photo-card img { width: 100%; height: 260px; object-fit: cover; object-position: center top; display: block; }
 .ceo-info-below { padding: 16px; text-align: center; background: linear-gradient(135deg, var(--blue-50), white); }
-.ceo-right { display: flex; flex-direction: column; gap: 12px; }
+.ceo-right { display: flex; flex-direction: column; gap: 10px; }
 .cred-row { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; background: var(--light-bg); border-radius: 8px; border-left: 3px solid var(--primary); }
 .cred-row strong { font-size: 12px; color: var(--primary); min-width: 60px; flex-shrink: 0; }
 .cred-row span { font-size: 13px; color: var(--text-dark); line-height: 1.5; }
@@ -242,6 +242,39 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
   margin-bottom: 14px; border: 1px solid rgba(0,102,255,0.15);
 }
 
+/* Competitive positioning scatter */
+.pos-chart {
+  position: relative; width: 100%; height: 280px;
+  background: var(--light-bg); border-radius: 16px; border: 1px solid rgba(0,102,255,0.08);
+  margin-top: 16px; overflow: hidden;
+}
+.pos-axis-x { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text-light); font-weight: 500; }
+.pos-axis-y { position: absolute; left: 8px; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 11px; color: var(--text-light); font-weight: 500; white-space: nowrap; }
+.pos-dot {
+  position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: white; transition: transform 0.3s;
+}
+.pos-dot:hover { transform: scale(1.2); z-index: 10; }
+.pos-label { position: absolute; font-size: 10px; color: var(--text-mid); font-weight: 500; white-space: nowrap; }
+.pos-quadrant { position: absolute; font-size: 10px; color: var(--text-light); font-weight: 400; opacity: 0.6; }
+.pos-line-h { position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: rgba(0,102,255,0.1); }
+.pos-line-v { position: absolute; top: 10%; bottom: 10%; left: 50%; width: 1px; background: rgba(0,102,255,0.1); }
+
+/* Waterfall chart */
+.wf-chart { display: flex; align-items: flex-end; gap: 4px; height: 220px; margin-top: 16px; padding: 0 12px; }
+.wf-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.wf-bar { width: 100%; max-width: 60px; border-radius: 6px 6px 0 0; transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.wf-val { font-size: 11px; font-weight: 700; color: var(--primary); }
+.wf-lbl { font-size: 10px; color: var(--text-mid); text-align: center; line-height: 1.3; margin-top: 4px; }
+.wf-bar.base { background: linear-gradient(180deg, var(--charcoal), var(--dark)); }
+.wf-bar.add { background: linear-gradient(180deg, var(--primary), var(--primary-light)); }
+.wf-bar.total { background: linear-gradient(180deg, var(--dark), var(--primary)); box-shadow: 0 -4px 16px rgba(0,102,255,0.2); }
+
+/* Funnel */
+.funnel { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.funnel-step { display: flex; align-items: center; gap: 16px; }
+.funnel-bar { height: 40px; border-radius: 8px; display: flex; align-items: center; padding: 0 16px; font-size: 13px; font-weight: 600; color: white; }
+
 @media print {
   @page { size: 13.333in 7.5in landscape; margin: 0; }
   body { overflow: visible; background: white; }
@@ -263,7 +296,7 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
 <body>
 <div class="deck" id="deck">
 
-<!-- ═══ SLIDE 1: COVER ═══ -->
+<!-- ═══ SLIDE 1: COVER / INVESTMENT THESIS ═══ -->
 <div class="slide bg-dark active" data-slide="0">
   <img src="impression-04.jpeg" alt="" class="cover-bg-img">
   <div class="side-line" style="z-index:1;"></div>
@@ -271,44 +304,106 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
     <div style="margin-bottom:20px;">
       <img src="champion-logo-white.svg" alt="Champion Pressing" style="height:56px; opacity:0.9;" onerror="this.style.display='none'">
     </div>
-    <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
-    <h1 class="fade-up fade-up-2" style="font-size:52px; margin-bottom:20px;">
-      바이닐 레코드의 미래를<br>프레싱하다
+    <div class="section-label fade-up fade-up-1">INVESTMENT THESIS</div>
+    <h1 class="fade-up fade-up-2" style="font-size:44px; margin-bottom:20px; line-height:1.3;">
+      Asia's Premium Vinyl<br>Manufacturing & Materials Platform
     </h1>
-    <p class="subtitle fade-up fade-up-3" style="font-size:20px; margin-bottom:48px;">
-      아티스트들이 선택한 대표 LP 프레싱 기업 &times; 글로벌 프리미엄 PVC 소재 수출
+    <p class="subtitle fade-up fade-up-3" style="font-size:17px; margin-bottom:40px; max-width:800px;">
+      프리미엄 바이닐 제작에서 시작해 소재 공급까지 확장하는<br>아시아 아날로그 제조 플랫폼
     </p>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;" class="fade-up fade-up-4">
-      <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">2026 경기 레벨업 프로그램</span>
-      <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">시드 투자 IR</span>
+    <div style="display:flex; gap:24px; flex-wrap:wrap;" class="fade-up fade-up-4">
+      <div style="text-align:center;">
+        <div style="font-size:28px; font-weight:900; color:var(--primary-light);">150+</div>
+        <div style="font-size:12px; color:rgba(158,197,255,0.7);">Projects</div>
+      </div>
+      <div style="width:1px; background:rgba(158,197,255,0.2);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:28px; font-weight:900; color:var(--primary-light);">100,000+</div>
+        <div style="font-size:12px; color:rgba(158,197,255,0.7);">Units Pressed</div>
+      </div>
+      <div style="width:1px; background:rgba(158,197,255,0.2);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:28px; font-weight:900; color:var(--primary-light);">2025</div>
+        <div style="font-size:12px; color:rgba(158,197,255,0.7);">Profit Turned Positive</div>
+      </div>
     </div>
   </div>
   <div style="position:absolute; bottom:60px; left:80px; display:flex; gap:24px; align-items:center; z-index:1;" class="fade-up fade-up-4">
+    <span class="badge" style="background:rgba(0,102,255,0.2); color:#9EC5FF;">2026 경기 레벨업 프로그램 시드 투자</span>
+    <span style="color:rgba(158,197,255,0.3);">|</span>
     <span style="color:rgba(158,197,255,0.6); font-size:14px;">(주)챔피언프레싱</span>
-    <span style="color:rgba(158,197,255,0.3);">|</span>
-    <span style="color:rgba(158,197,255,0.6); font-size:14px;">Since 2021</span>
-    <span style="color:rgba(158,197,255,0.3);">|</span>
-    <span style="color:rgba(158,197,255,0.6); font-size:14px;">경기도 남양주시</span>
   </div>
-  <div class="slide-num" style="z-index:1;">1 / 15</div>
+  <div class="slide-num" style="z-index:1;">1 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 2: WHY NOW ═══ -->
+<!-- ═══ SLIDE 2: PROBLEM ═══ -->
 <div class="slide bg-white" data-slide="1">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">WHY NOW</div>
-  <h2 class="fade-up fade-up-1">왜 지금, 바이닐인가</h2>
-  <p class="story-highlight fade-up fade-up-2">
-    바이닐은 <strong>19년 연속 성장</strong>하는 유일한 물리 매체입니다.<br>
-    CD와 카세트가 사라지는 동안, LP는 <strong>Gen Z의 수집 문화</strong>와 만나<br>
-    연간 <em>4,790만장</em>이 팔리는 프리미엄 시장으로 부상했습니다.
-  </p>
+  <div class="section-label fade-up fade-up-1">PROBLEM</div>
+  <h2 class="fade-up fade-up-1">아시아 프리미엄 바이닐 공급망은<br>아직 비효율적입니다</h2>
 
-  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:28px;">
+  <div class="dual-panel fade-up fade-up-3" style="margin-top:20px;">
+    <div class="panel" style="background:#fff5f5; border:1px solid rgba(0,102,255,0.08);">
+      <div class="panel-header" style="background:var(--charcoal);">고객이 겪는 문제</div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px; background:var(--charcoal);">1</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">긴 리드타임</h3><p style="font-size:12px; color:var(--text-mid);">해외 발주 시 3~6개월 대기, 긴급 프로젝트 대응 불가</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px; background:var(--charcoal);">2</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">품질 불일치</h3><p style="font-size:12px; color:var(--text-mid);">공장마다 사운드 품질 편차, 프리미엄 수준 보장 어려움</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px; background:var(--charcoal);">3</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">커뮤니케이션 장벽</h3><p style="font-size:12px; color:var(--text-mid);">유럽·북미 공장과의 시차·언어 문제, 커스텀 요청 제한</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px; background:var(--charcoal);">4</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">소재 조달 불안정</h3><p style="font-size:12px; color:var(--text-mid);">고품질 PVC 컴파운드 공급처 제한, 컬러 옵션 부족</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel panel-blue">
+      <div class="panel-header blue">시장이 실제로 원하는 것</div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px;">&#10003;</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">프리미엄 품질</h3><p style="font-size:12px; color:var(--text-mid);">하이파이 사운드, 일관된 프레싱 퀄리티</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px;">&#10003;</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">빠른 턴어라운드</h3><p style="font-size:12px; color:var(--text-mid);">아시아 로컬 생산, 짧은 납기</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px;">&#10003;</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">맞춤형 커스터마이징</h3><p style="font-size:12px; color:var(--text-mid);">컬러 바이닐, 한정판 패키지, D2C 대응</p></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div class="num-circle" style="width:32px; height:32px; font-size:12px;">&#10003;</div>
+          <div><h3 style="font-size:14px; margin-bottom:2px;">소재 안정성</h3><p style="font-size:12px; color:var(--text-mid);">친환경 PVC 안정 공급, 다양한 컬러</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-bar fade-up fade-up-4">
+    이 문제는 단순 제조 역량의 부족이 아니라, <strong>공급망 통합 역량의 부족</strong>입니다. 제작부터 소재까지 한 곳에서 해결할 수 있는 파트너가 아시아에는 거의 없습니다.
+  </div>
+  <div class="slide-num">2 / 16</div>
+</div>
+
+<!-- ═══ SLIDE 3: WHY NOW ═══ -->
+<div class="slide bg-white" data-slide="2">
+  <div class="top-bar"></div>
+  <div class="section-label fade-up fade-up-1">WHY NOW</div>
+  <h2 class="fade-up fade-up-1">수요는 커지고 있고,<br>공급망 재편의 타이밍이 왔습니다</h2>
+
+  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:24px;">
     <div class="card">
       <div class="card-accent"></div>
       <div class="stat-big">4,790만장</div>
-      <div class="stat-label">미국 바이닐 판매량 (2025)<br>전년비 +8.6%, 19년 연속 성장</div>
+      <div class="stat-label">미국 바이닐 판매량 (2025)<br>전년비 +8.6%, <strong>19년 연속 성장</strong></div>
     </div>
     <div class="card">
       <div class="card-accent" style="background:var(--charcoal);"></div>
@@ -323,94 +418,49 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
   </div>
 
   <div class="insight-bar fade-up fade-up-4">
-    그런데 아시아에는 프리미엄 LP를 만들 수 있는 프레싱 공장이 거의 없고, 고품질 PVC 원재료 공급자도 부재합니다. 바로 이 빈자리에 챔피언프레싱이 있습니다.
+    바이닐은 단순한 추억 상품이 아닙니다. 팬덤·한정판·콜렉터블 경제와 결합된 <strong>프리미엄 물리 포맷</strong>으로 재부상했습니다.<br>
+    지금 유리한 회사는 단순히 LP를 찍는 공장이 아니라, <strong>제작과 소재를 함께 장악하는 공급망 플레이어</strong>입니다.
   </div>
-  <div class="slide-num">2 / 15</div>
+  <div class="slide-num">3 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 3: 아시아 시장 ═══ -->
-<div class="slide bg-white" data-slide="2">
+<!-- ═══ SLIDE 4: ASIA MARKET ═══ -->
+<div class="slide bg-white" data-slide="3">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">ASIA MARKET</div>
-  <h2 class="fade-up fade-up-1">아시아 바이닐 시장의 폭발적 기회</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">K-POP 콜렉터블 모델과 슈퍼팬 경제가 아시아 바이닐 시장의 성장을 견인합니다.</p>
+  <div class="section-label fade-up fade-up-1">MARKET OPPORTUNITY</div>
+  <h2 class="fade-up fade-up-1">아시아는 가장 매력적인 수요 지역이지만,<br>공급은 아직 비어 있습니다</h2>
 
-  <div class="card-grid grid-2x2 fade-up fade-up-3">
-    <div class="card" style="border-left:4px solid var(--primary);">
-      <h3 style="color:var(--primary);">한국 | Variant Engine</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">K-POP 앨범 콜렉터블 모델이 바이닐 D2C의 템플릿.<br>KATSEYE 스트리밍 2.6B (+566%), 로컬라이제이션 트렌드 가속.</p>
+  <div class="card-grid grid-2x2 fade-up fade-up-3" style="margin-top:16px;">
+    <div class="card" style="border-left:4px solid var(--primary); padding:22px;">
+      <h3 style="color:var(--primary); font-size:16px;">한국 | Collectible Engine</h3>
+      <p style="font-size:12px; color:var(--text-mid); line-height:1.6; margin-top:4px;">K-POP 앨범 콜렉터블 모델이 바이닐 D2C의 템플릿.<br>아이돌 팬덤 + 인디 씬이 동시에 바이닐 수요 견인.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--charcoal);">
-      <h3 style="color:var(--charcoal);">일본 | Anime Pathway</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">애니메이션·J-POP OST 바이닐 수요 급증.<br>콜렉터 시장과 프리미엄 한정판 패키지 강세.</p>
+    <div class="card" style="border-left:4px solid var(--charcoal); padding:22px;">
+      <h3 style="color:var(--charcoal); font-size:16px;">일본 | Anime &amp; OST Pathway</h3>
+      <p style="font-size:12px; color:var(--text-mid); line-height:1.6; margin-top:4px;">애니메이션·J-POP OST 바이닐 수요 급증.<br>콜렉터 시장과 프리미엄 한정판 패키지 강세.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--primary-dark);">
-      <h3 style="color:var(--primary-dark);">중국 | Superfan Blueprint</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">슈퍼팬 월 물리매체 지출 $35.30 (미국 $18.50 대비 1.9배).<br>프리미엄 소비자층 확대 중.</p>
+    <div class="card" style="border-left:4px solid var(--primary-dark); padding:22px;">
+      <h3 style="color:var(--primary-dark); font-size:16px;">중국 | Superfan Spend</h3>
+      <p style="font-size:12px; color:var(--text-mid); line-height:1.6; margin-top:4px;">슈퍼팬 월 물리매체 지출 $35.30 (미국 $18.50의 1.9배).<br>프리미엄 소비자층 확대 중.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--primary-light);">
-      <h3 style="color:var(--primary);">인도 | Emerging Frontier</h3>
-      <p style="font-size:13px; color:var(--text-mid); line-height:1.6; margin-top:4px;">스트리밍 성장률 +38.9% YoY, 3~5년 내 바이닐 시장 부상.<br>Sircuss Record와 선제적 협업 진행 중.</p>
+    <div class="card" style="border-left:4px solid var(--primary-light); padding:22px;">
+      <h3 style="color:var(--primary); font-size:16px;">인도 | Emerging Frontier</h3>
+      <p style="font-size:12px; color:var(--text-mid); line-height:1.6; margin-top:4px;">스트리밍 성장률 +38.9% YoY, 3~5년 내 바이닐 시장 부상.<br>Sircuss Record와 선제적 협업 진행 중.</p>
     </div>
   </div>
 
   <div class="insight-bar fade-up fade-up-4">
-    챔피언프레싱의 기회: 아시아 대표 프리미엄 PVC 소재 & LP 프레싱 역량으로 4개 시장 동시 공략 가능
+    "우리가 다 먹겠다"가 아닙니다. <strong>우선 순위가 있는 진입 전략</strong>입니다. 한국 내수로 검증하고, 일본·인도 파일럿을 거쳐, 중국·동남아로 확장합니다.
   </div>
-  <div class="slide-num">3 / 15</div>
+  <div class="slide-num">4 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 4: WHY US ═══ -->
-<div class="slide bg-dark" data-slide="3">
-  <div class="side-line"></div>
-  <div class="section-label fade-up fade-up-1">WHY US</div>
-  <h2 class="fade-up fade-up-1" style="color:white; font-size:38px;">왜 챔피언프레싱인가</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:16px; max-width:900px;">
-    150팀 이상의 아티스트가 선택한 대한민국 대표 LP 프레싱 기업, 챔피언프레싱.<br>
-    우리는 LP를 만드는 데서 그치지 않고, LP를 만드는 <strong style="color:#3385FF;">원재료(PVC)</strong>까지 직접 공급합니다.
-  </p>
-
-  <div class="card-grid grid-3 fade-up fade-up-3" style="margin-top:32px;">
-    <div class="card dark">
-      <img src="impression-07.jpeg" alt="프레싱 공장" class="photo-card-img">
-      <h3 style="color:#3385FF; margin-bottom:8px;">대표 프레싱 기업</h3>
-      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
-        캐나다 Viryl Tech WARMTONE&trade; 자동화 머신 보유.<br>
-        150+ 프로젝트, 10만장+ 생산 완료.
-      </p>
-    </div>
-    <div class="card dark">
-      <img src="quality-02.jpeg" alt="PVC 원재료" class="photo-card-img">
-      <h3 style="color:#3385FF; margin-bottom:8px;">원재료까지 지배</h3>
-      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
-        친환경 무납 PVC 컴파운드 자체 개발.<br>
-        프레싱 + 소재 = 수직계열화 경쟁력.
-      </p>
-    </div>
-    <div class="card dark">
-      <img src="impression-03.jpeg" alt="컬러 LP" class="photo-card-img">
-      <h3 style="color:#3385FF; margin-bottom:8px;">글로벌 수출 모델</h3>
-      <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
-        북미·유럽 프레싱 공장에 PVC 소재 수출.<br>
-        2026년 목표 매출 10억원.
-      </p>
-    </div>
-  </div>
-
-  <div style="margin-top:28px; padding:18px 24px; border-radius:12px; background:rgba(0,102,255,0.1); border-left:4px solid var(--primary);" class="fade-up fade-up-4">
-    <p style="font-size:14px; color:rgba(158,197,255,0.9); line-height:1.6;">
-      <strong style="color:white;">핵심 메시지:</strong> LP를 만드는 회사는 많지만, LP의 원재료를 만들면서 동시에 LP를 프레싱하는 기업은 세계적으로도 희소합니다. 이것이 챔피언프레싱의 본질적 경쟁력입니다.
-    </p>
-  </div>
-  <div class="slide-num">4 / 15</div>
-</div>
-
-<!-- ═══ SLIDE 5: 제작 공정 ═══ -->
+<!-- ═══ SLIDE 5: SOLUTION ═══ -->
 <div class="slide bg-white" data-slide="4">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">PRODUCTION PROCESS</div>
-  <h2 class="fade-up fade-up-1">원스톱 제작 공정</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">마스터링부터 완제품 출하까지, 전 공정을 자사에서 관리합니다.</p>
+  <div class="section-label fade-up fade-up-1">SOLUTION</div>
+  <h2 class="fade-up fade-up-1">제작 리스크를 줄이는 원스톱 공급망 솔루션</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:14px;">고객이 원하는 것은 단순 프레싱 외주가 아니라, 출시 품질과 일정의 불확실성을 줄여줄 파트너입니다.</p>
 
   <div class="process-flow fade-up fade-up-3">
     <div class="process-step">
@@ -428,155 +478,164 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
     <div class="process-step">
       <img src="process-03%20L.jpeg" alt="프레싱 & QC">
       <span class="process-arrow">&#10132;</span>
-      <h4>03 프레싱 & QC</h4>
+      <h4>03 프레싱 &amp; QC</h4>
       <p>WARMTONE&trade; 자동화<br>전수 청음 검사</p>
     </div>
     <div class="process-step">
       <img src="process-04%20L.jpeg" alt="패키징 & 출하">
-      <h4>04 패키징 & 출하</h4>
+      <h4>04 패키징 &amp; 출하</h4>
       <p>인쇄물·슬리브 결합<br>완제품 포장·배송</p>
     </div>
   </div>
 
   <div class="photo-strip fade-up fade-up-4">
-    <img src="about-hero.jpeg" alt="WARMTONE 프레싱 머신 운영">
+    <img src="about-hero.jpeg" alt="WARMTONE 프레싱 머신">
     <img src="impression-05.jpeg" alt="프레싱 작업">
     <img src="impression-02.jpeg" alt="청음 QC 검사">
     <img src="impression-06.jpeg" alt="프레싱 클로즈업">
   </div>
-  <div class="slide-num">5 / 15</div>
+  <div class="slide-num">5 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 6: 비즈니스 모델 ═══ -->
-<div class="slide bg-white" data-slide="5">
-  <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">BUSINESS MODEL</div>
-  <h2 class="fade-up fade-up-1">비즈니스 모델</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">LP 프레싱 &times; PVC 수출, 듀얼 성장 엔진</p>
+<!-- ═══ SLIDE 6: WHY CHAMPION ═══ -->
+<div class="slide bg-dark" data-slide="5">
+  <div class="side-line"></div>
+  <div class="section-label fade-up fade-up-1">WHY CHAMPION</div>
+  <h2 class="fade-up fade-up-1" style="color:white; font-size:34px;">이 조합은 보기보다 드뭅니다</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:14px; max-width:900px;">
+    사운드를 이해하면서 소재까지 통제하고, 아시아 팬덤 수요에 대응할 수 있는 회사는 거의 없습니다.
+  </p>
 
-  <div class="dual-panel fade-up fade-up-3">
+  <div class="card-grid grid-2x2 fade-up fade-up-3" style="margin-top:20px; gap:16px;">
+    <div class="card dark" style="padding:22px;">
+      <h3 style="color:#3385FF; margin-bottom:8px; font-size:16px;">Sound-first</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        1,000곡+ 마스터링 경험의 창업자.<br>
+        하이파이 오디오에 최적화된 프레싱 프로세스.
+      </p>
+    </div>
+    <div class="card dark" style="padding:22px;">
+      <h3 style="color:#3385FF; margin-bottom:8px; font-size:16px;">Integrated Materials</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        친환경 무납 PVC 컴파운드 자체 개발.<br>
+        프레싱 + 소재 = 수직계열화 경쟁력.
+      </p>
+    </div>
+    <div class="card dark" style="padding:22px;">
+      <h3 style="color:#3385FF; margin-bottom:8px; font-size:16px;">Customization</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        20+ 컬러 옵션, 맞춤형 2주 제작.<br>
+        콜렉터블·한정판 패키지 대응력.
+      </p>
+    </div>
+    <div class="card dark" style="padding:22px;">
+      <h3 style="color:#3385FF; margin-bottom:8px; font-size:16px;">Global-ready B2B</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6;">
+        북미·유럽 프레싱 공장에 PVC 수출 모델.<br>
+        인도·일본 파트너십 진행 중.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; padding:16px 24px; border-radius:12px; background:rgba(0,102,255,0.1); border-left:4px solid var(--primary);" class="fade-up fade-up-4">
+    <p style="font-size:13px; color:rgba(158,197,255,0.9); line-height:1.6;">
+      <strong style="color:white;">경쟁 포지셔닝:</strong> GZ Media(체코), United(미국) 등 대형 공장은 대량 생산 중심. Toyokasei(일본)는 전통적 생산 방식. 챔피언프레싱은 <strong style="color:var(--primary-light);">프리미엄 품질 + 소재 수직계열화 + 아시아 커스터마이징</strong> 영역에서 독보적입니다.
+    </p>
+  </div>
+  <div class="slide-num">6 / 16</div>
+</div>
+
+<!-- ═══ SLIDE 7: REVENUE ARCHITECTURE ═══ -->
+<div class="slide bg-white" data-slide="6">
+  <div class="top-bar"></div>
+  <div class="section-label fade-up fade-up-1">REVENUE ARCHITECTURE</div>
+  <h2 class="fade-up fade-up-1">코어 사업 + 성장 옵션</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:14px;">프레싱이 검증된 현금창출 사업이고, PVC 수출은 고성장 옵션입니다.</p>
+
+  <div class="dual-panel fade-up fade-up-3" style="margin-top:16px;">
     <div class="panel panel-blue">
-      <div class="panel-header blue">ENGINE 1 &nbsp;|&nbsp; LP 프레싱 서비스</div>
-      <div class="list-item"><span class="dot"></span>B2B 바이닐 레코드 제작 (음반사·아티스트)</div>
-      <div class="list-item"><span class="dot"></span>원스톱 서비스: 마스터링→프레싱→패키징</div>
-      <div class="list-item"><span class="dot"></span>20+ 컬러 PVC 커스터마이징 옵션</div>
-      <div class="list-item"><span class="dot"></span>장당 매출단가 ~14,800원 / 연 26,000장+</div>
-      <div class="list-item"><span class="dot"></span>국내 프리미엄 LP시장 독보적 포지션</div>
+      <div class="panel-header blue">CORE &nbsp;|&nbsp; LP 프레싱 서비스</div>
+      <div style="font-size:11px; color:var(--text-light); margin-bottom:12px;">이미 검증된 매출 기반</div>
+      <div class="list-item"><span class="dot"></span>B2B 바이닐 레코드 제작 (음반사·아티스트·브랜드)</div>
+      <div class="list-item"><span class="dot"></span>원스톱: 마스터링 → 프레싱 → 패키징</div>
+      <div class="list-item"><span class="dot"></span>장당 매출단가 14,834원 / 연 26,000장+ (2025)</div>
+      <div class="list-item"><span class="dot"></span>프리미엄 업셀: 컬러 PVC, 한정판 패키지, 마스터링</div>
+      <div style="margin-top:12px; padding:10px; background:rgba(0,102,255,0.06); border-radius:8px; font-size:12px; color:var(--primary); font-weight:600;">
+        2025 실적: 3.86억원 매출 / 흑자전환
+      </div>
     </div>
     <div class="panel panel-dark">
-      <div class="panel-header dark">ENGINE 2 &nbsp;|&nbsp; 글로벌 PVC 소재 수출</div>
+      <div class="panel-header dark">GROWTH OPTION &nbsp;|&nbsp; PVC 소재 수출</div>
+      <div style="font-size:11px; color:var(--text-light); margin-bottom:12px;">검증 중인 고성장 옵션</div>
       <div class="list-item"><span class="dot dark"></span>프리미엄 오디오급 PVC 컴파운드 수출</div>
       <div class="list-item"><span class="dot dark"></span>친환경 무납(Lead-Free) 소재 차별화</div>
       <div class="list-item"><span class="dot dark"></span>북미·유럽 프레싱 공장 B2B 납품</div>
       <div class="list-item"><span class="dot dark"></span>경쟁사 대비 11~15% 가격 경쟁력</div>
-      <div class="list-item"><span class="dot dark"></span>2026 목표: 10억원 매출</div>
-    </div>
-  </div>
-  <div class="slide-num">6 / 15</div>
-</div>
-
-<!-- ═══ SLIDE 7: 경쟁 우위 ═══ -->
-<div class="slide bg-white" data-slide="6">
-  <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">COMPETITIVE EDGE</div>
-  <h2 class="fade-up fade-up-1">경쟁 우위</h2>
-
-  <div class="adv-grid fade-up fade-up-3">
-    <div class="adv-card">
-      <div class="num-circle">01</div>
-      <div>
-        <h3 style="margin-bottom:6px;">프리미엄 품질</h3>
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">하이파이 오디오에 최적화된 최상급 PVC 컴파운드 사용.<br>WARMTONE&trade; 자동화 프레싱으로 일관된 품질 보장.</p>
-      </div>
-    </div>
-    <div class="adv-card">
-      <div class="num-circle" style="background:linear-gradient(135deg, var(--charcoal) 0%, var(--primary-dark) 100%);">02</div>
-      <div>
-        <h3 style="margin-bottom:6px;">친환경 소재</h3>
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">납(Lead) 완전 제거 무독성 제품.<br>RoHS/REACH 국제 환경 규제 기준 충족.</p>
-      </div>
-    </div>
-    <div class="adv-card">
-      <div class="num-circle">03</div>
-      <div>
-        <h3 style="margin-bottom:6px;">가격 경쟁력</h3>
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">블랙 PVC: 경쟁사 대비 11% 저렴.<br>컬러 PVC: 경쟁사 대비 15% 저렴 (FOB 기준).</p>
-      </div>
-    </div>
-    <div class="adv-card">
-      <div class="num-circle" style="background:linear-gradient(135deg, var(--charcoal) 0%, var(--primary-dark) 100%);">04</div>
-      <div>
-        <h3 style="margin-bottom:6px;">커스텀 컬러링</h3>
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;">20+ 표준 컬러 즉시 공급.<br>맞춤형 컬러 2주 내 제작 / 톤 단위 주문 가능.</p>
+      <div style="margin-top:12px; padding:10px; background:rgba(0,21,54,0.06); border-radius:8px; font-size:12px; color:var(--charcoal); font-weight:600;">
+        반복 발주 구조 → B2B 소재 매출의 확장 가능성
       </div>
     </div>
   </div>
-  <div class="slide-num">7 / 15</div>
+  <div class="slide-num">7 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 8: 대표 & 팀 ═══ -->
+<!-- ═══ SLIDE 8: BUSINESS MODEL ═══ -->
 <div class="slide bg-white" data-slide="7">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">TEAM</div>
-  <h2 class="fade-up fade-up-1">대표 & 팀</h2>
+  <div class="section-label fade-up fade-up-1">BUSINESS MODEL</div>
+  <h2 class="fade-up fade-up-1">어떻게 돈을 벌고,<br>무엇이 객단가와 마진을 키우는가</h2>
 
-  <div class="ceo-team-layout fade-up fade-up-2">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px;" class="fade-up fade-up-3">
     <div>
-      <div class="ceo-photo-card">
-        <img src="prof_ed.jpeg" alt="김지용 대표">
-        <div class="ceo-info-below">
-          <div style="font-size:18px; font-weight:700; color:var(--text-dark);">김지용</div>
-          <div style="font-size:13px; color:var(--primary); font-weight:600;">CEO & Founder</div>
+      <h3 style="font-size:15px; margin-bottom:12px; color:var(--primary);">수익 트리 구조</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="padding:14px 18px; background:var(--blue-50); border-radius:10px; border-left:4px solid var(--primary);">
+          <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:2px;">BASE REVENUE</div>
+          <div style="font-size:14px; font-weight:600; color:var(--text-dark);">LP 프레싱</div>
+          <div style="font-size:12px; color:var(--text-mid);">장당 14,834원 &times; 연 26,000장+</div>
+        </div>
+        <div style="padding:14px 18px; background:var(--blue-50); border-radius:10px; border-left:4px solid var(--primary-light);">
+          <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:2px;">UPSELL REVENUE</div>
+          <div style="font-size:14px; font-weight:600; color:var(--text-dark);">마스터링 / 컬러 PVC / 패키징</div>
+          <div style="font-size:12px; color:var(--text-mid);">프리미엄 프로젝트 ASP 17,000원+</div>
+        </div>
+        <div style="padding:14px 18px; background:#f0f4f8; border-radius:10px; border-left:4px solid var(--charcoal);">
+          <div style="font-size:11px; font-weight:600; color:var(--charcoal); margin-bottom:2px;">RECURRING REVENUE (목표)</div>
+          <div style="font-size:14px; font-weight:600; color:var(--text-dark);">PVC 컴파운드 수출</div>
+          <div style="font-size:12px; color:var(--text-mid);">반복 발주 기반 B2B 소재 매출</div>
         </div>
       </div>
     </div>
-    <div class="ceo-right">
-      <div class="cred-row">
-        <strong>학력</strong>
-        <span>성균관대 경제학 학사 / 상명대 뮤직테크놀로지 석사</span>
-      </div>
-      <div class="cred-row">
-        <strong>경력</strong>
-        <span>마스터링 엔지니어 (대중음악 1,000곡+) / 글로벌 게임사 사운드 협업 (시프트업, 쿠로게임즈)</span>
-      </div>
-      <div class="cred-row">
-        <strong>교육</strong>
-        <span>명지대학교 미래융합대학 미디어앤아트테크놀로지학과 겸임교수</span>
-      </div>
-      <div class="cred-row">
-        <strong style="color:var(--charcoal);">창업</strong>
-        <span>2021년 (주)챔피언프레싱 설립 — 국내 LP 프레싱 시장 개척</span>
-      </div>
-
-      <div style="font-size:15px; font-weight:700; color:var(--text-dark); margin-top:8px;">팀 구성 (6명)</div>
-      <div class="team-grid" style="margin-top:8px;">
-        <div class="team-card">
-          <h4>생산팀</h4>
-          <p>프레싱 운영 · QC<br>WARMTONE&trade; 전문</p>
+    <div>
+      <h3 style="font-size:15px; margin-bottom:12px; color:var(--charcoal);">고객 세그먼트</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="padding:12px 16px; background:white; border-radius:10px; border:1px solid rgba(0,102,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; font-weight:600;">음반사·레이블</span>
+          <span class="badge badge-blue">메인 고객</span>
         </div>
-        <div class="team-card">
-          <h4>마스터링</h4>
-          <p>마더버드 스튜디오<br>바이닐 전용</p>
+        <div style="padding:12px 16px; background:white; border-radius:10px; border:1px solid rgba(0,102,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; font-weight:600;">인디 아티스트 D2C</span>
+          <span class="badge badge-blue">성장 세그먼트</span>
         </div>
-        <div class="team-card">
-          <h4>영업/기획</h4>
-          <p>B2B 국내외 영업<br>딜러십·전시회</p>
+        <div style="padding:12px 16px; background:white; border-radius:10px; border:1px solid rgba(0,102,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; font-weight:600;">게임·OST·브랜드</span>
+          <span class="badge badge-blue">고부가</span>
         </div>
-        <div class="team-card">
-          <h4>경영지원</h4>
-          <p>재무·물류·수출<br>법인 설립 준비</p>
+        <div style="padding:12px 16px; background:white; border-radius:10px; border:1px solid rgba(0,21,54,0.08); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; font-weight:600;">해외 프레싱 공장 (PVC)</span>
+          <span class="badge" style="background:#f0f4f8; color:var(--charcoal);">B2B 소재</span>
         </div>
       </div>
     </div>
   </div>
-  <div class="slide-num">8 / 15</div>
+  <div class="slide-num">8 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 9: 트랙레코드 ═══ -->
+<!-- ═══ SLIDE 9: TRACTION ═══ -->
 <div class="slide bg-white" data-slide="8">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">TRACK RECORD</div>
-  <h2 class="fade-up fade-up-1">협업 파트너 & 트랙레코드</h2>
+  <div class="section-label fade-up fade-up-1">TRACTION</div>
+  <h2 class="fade-up fade-up-1">이미 검증된 것</h2>
   <p class="subtitle fade-up fade-up-2" style="font-size:14px;">
     <span class="badge badge-blue">150+ 프로젝트</span>&nbsp;
     <span class="badge badge-blue">10만장+ 생산</span>&nbsp;
@@ -585,20 +644,20 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
 
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px;" class="fade-up fade-up-3">
     <div>
-      <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">주요 협업 아티스트</h3>
-      <div class="artist-grid" style="grid-template-columns:repeat(2,1fr);">
-        <div class="artist-item">이하이 (LEE HI)</div>
-        <div class="artist-item">박재범 (Jay Park)</div>
-        <div class="artist-item">슈퍼주니어</div>
-        <div class="artist-item">그레이 (GRAY)</div>
-        <div class="artist-item">코스믹 보이</div>
-        <div class="artist-item">수민, 슬롬</div>
-        <div class="artist-item">키드밀리</div>
-        <div class="artist-item">오케이션</div>
-        <div class="artist-item">그루비룸</div>
-        <div class="artist-item">우원재</div>
-        <div class="artist-item">문수진</div>
-        <div class="artist-item">기리보이</div>
+      <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">세그먼트별 주요 협업</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:4px;">K-POP / 메이저</div>
+          <div style="font-size:12px; color:var(--text-mid);">이하이, 박재범, 슈퍼주니어, 그레이</div>
+        </div>
+        <div style="padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:4px;">인디 / 힙합</div>
+          <div style="font-size:12px; color:var(--text-mid);">코스믹보이, 키드밀리, 기리보이, 우원재, 그루비룸</div>
+        </div>
+        <div style="padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:4px;">글로벌 / 신규 세그먼트</div>
+          <div style="font-size:12px; color:var(--text-mid);">인도 Sircuss Record / 일본 디자이너 컬래버 / 게임사 OST</div>
+        </div>
       </div>
 
       <div class="partner-section fade-up fade-up-4" style="margin-top:12px;">
@@ -607,153 +666,227 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
           <p style="font-size:11px; color:var(--text-mid); margin-top:2px;">인도 프리미엄 LP 제작 협업</p>
         </div>
         <div class="partner-card" style="border-left-color:var(--charcoal);">
-          <h3 style="font-size:13px; color:var(--charcoal);">일본 디자이너 컬래버</h3>
-          <p style="font-size:11px; color:var(--text-mid); margin-top:2px;">한정판 바이닐 패키지 협업</p>
+          <h3 style="font-size:13px; color:var(--charcoal);">글로벌 게임사</h3>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:2px;">시프트업, 쿠로게임즈 등</p>
         </div>
       </div>
     </div>
     <div>
       <h3 style="font-size:14px; color:var(--charcoal); margin-bottom:12px;">제작 포트폴리오</h3>
       <div class="portfolio-grid" style="grid-template-columns:1fr 1fr; gap:10px;">
-        <img src="about-01.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:150px;">
-        <img src="about-02.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:150px;">
-        <img src="impression-03.jpeg" alt="테스트 프레스" class="portfolio-img" style="height:120px;">
-        <img src="quality-03.jpeg" alt="품질 검수" class="portfolio-img" style="height:120px;">
+        <img src="about-01.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:140px;">
+        <img src="about-02.jpeg" alt="제작 포트폴리오" class="portfolio-img" style="height:140px;">
+        <img src="impression-03.jpeg" alt="컬러 바이닐" class="portfolio-img" style="height:110px;">
+        <img src="quality-03.jpeg" alt="품질 검수" class="portfolio-img" style="height:110px;">
       </div>
     </div>
   </div>
-  <div class="slide-num">9 / 15</div>
+  <div class="slide-num">9 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 10: 로드맵 ═══ -->
+<!-- ═══ SLIDE 10: FOUNDER-MARKET FIT ═══ -->
 <div class="slide bg-white" data-slide="9">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">ROADMAP</div>
-  <h2 class="fade-up fade-up-1">글로벌 시장 진출 로드맵</h2>
+  <div class="section-label fade-up fade-up-1">FOUNDER-MARKET FIT</div>
+  <h2 class="fade-up fade-up-1">왜 이 팀이 이 시장을 풀 수 있는가</h2>
 
-  <div class="timeline fade-up fade-up-3">
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--primary), var(--primary-light));">P1</div>
-      <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--primary); margin-bottom:4px;">2025 Q4</div>
-        <h3 style="font-size:15px; margin-bottom:8px;">샘플 수출 시작</h3>
-        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">인도 Sircuss Record 협업<br>주요 타겟 고객 샘플 제공</p>
+  <div class="ceo-team-layout fade-up fade-up-2">
+    <div>
+      <div class="ceo-photo-card">
+        <img src="prof_ed.jpeg" alt="김지용 대표">
+        <div class="ceo-info-below">
+          <div style="font-size:18px; font-weight:700; color:var(--text-dark);">김지용</div>
+          <div style="font-size:13px; color:var(--primary); font-weight:600;">CEO &amp; Founder</div>
+        </div>
       </div>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">P2</div>
-      <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--primary-dark); margin-bottom:4px;">2026 Q1~Q2</div>
-        <h3 style="font-size:15px; margin-bottom:8px;">북미 시장 진입</h3>
-        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">북미 프레싱 공장 계약<br>현지 딜러십 구축</p>
+    <div class="ceo-right">
+      <div style="font-size:14px; font-weight:500; color:var(--text-mid); line-height:1.7; margin-bottom:8px; padding:12px; background:var(--blue-50); border-radius:10px;">
+        사운드를 이해하는 창업자가 제조와 사업을 함께 끌고 갑니다.<br>이 두 세계를 연결하는 <strong style="color:var(--primary);">Founder-Market Fit</strong>이 챔피언프레싱의 원천입니다.
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--charcoal), var(--primary-dark));">P3</div>
-      <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--charcoal); margin-bottom:4px;">2026 Q3~Q4</div>
-        <h3 style="font-size:15px; margin-bottom:8px;">유럽 시장 확장</h3>
-        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">유럽 메이저 제작사 계약<br>서유럽 유통망 구축</p>
+      <div class="cred-row">
+        <strong>Sound</strong>
+        <span>대중음악 1,000곡+ 마스터링 / 글로벌 게임사 사운드 협업 / 상명대 뮤직테크놀로지 석사</span>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background:linear-gradient(135deg, var(--dark), var(--charcoal));">P4</div>
-      <div class="timeline-card">
-        <div style="font-size:11px; font-weight:600; color:var(--dark); margin-bottom:4px;">2027~</div>
-        <h3 style="font-size:15px; margin-bottom:8px;">글로벌 본격 확대</h3>
-        <p style="font-size:12px; color:var(--text-mid); line-height:1.5;">PVC 수출 매출 확대<br>아시아 허브 지위 구축</p>
+      <div class="cred-row">
+        <strong>Mfg.</strong>
+        <span>2021년 챔피언프레싱 창업 / WARMTONE 자동화 설비 운영 / PVC 컴파운드 자체 개발</span>
+      </div>
+      <div class="cred-row">
+        <strong>Biz</strong>
+        <span>성균관대 경제학 / 명지대 겸임교수 / 150+ 프로젝트, 10만장 생산 달성</span>
+      </div>
+
+      <div style="font-size:14px; font-weight:700; color:var(--text-dark); margin-top:8px;">팀 구성 (6명)</div>
+      <div class="team-grid" style="margin-top:6px;">
+        <div class="team-card" style="padding:14px;">
+          <h4 style="font-size:13px;">생산팀</h4>
+          <p style="font-size:11px;">프레싱 운영 · QC<br>WARMTONE&trade; 전문</p>
+        </div>
+        <div class="team-card" style="padding:14px;">
+          <h4 style="font-size:13px;">마스터링</h4>
+          <p style="font-size:11px;">마더버드 스튜디오<br>바이닐 전용</p>
+        </div>
+        <div class="team-card" style="padding:14px;">
+          <h4 style="font-size:13px;">영업/기획</h4>
+          <p style="font-size:11px;">B2B 국내외 영업<br>딜러십·전시회</p>
+        </div>
+        <div class="team-card" style="padding:14px;">
+          <h4 style="font-size:13px;">경영지원</h4>
+          <p style="font-size:11px;">재무·물류·수출<br>운영 관리</p>
+        </div>
       </div>
     </div>
   </div>
-  <div class="slide-num">10 / 15</div>
+  <div class="slide-num">10 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 11: 재무 현황 ═══ -->
+<!-- ═══ SLIDE 11: GO-TO-MARKET ═══ -->
 <div class="slide bg-white" data-slide="10">
   <div class="top-bar"></div>
+  <div class="section-label fade-up fade-up-1">GO-TO-MARKET</div>
+  <h2 class="fade-up fade-up-1">어떻게 고객을 늘릴 것인가</h2>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:20px;" class="fade-up fade-up-3">
+    <div>
+      <h3 style="font-size:15px; margin-bottom:16px;">세일즈 퍼널 — 글로벌 확장</h3>
+      <div class="funnel">
+        <div class="funnel-step">
+          <div class="funnel-bar" style="width:100%; background:linear-gradient(90deg, var(--primary-light), var(--primary));">Sample 제공</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-bar" style="width:85%; background:linear-gradient(90deg, var(--primary), var(--primary-dark));">Test Order</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-bar" style="width:70%; background:linear-gradient(90deg, var(--primary-dark), var(--charcoal));">Pilot 납품</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-bar" style="width:55%; background:linear-gradient(90deg, var(--charcoal), var(--dark));">First PO (정식 발주)</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-bar" style="width:40%; background:var(--dark);">Repeat PO &amp; 확대</div>
+        </div>
+      </div>
+      <p style="font-size:11px; color:var(--text-light); margin-top:8px;">글로벌 진출은 큰 말이 아니라, 검증 단계가 있는 세일즈 프로세스입니다.</p>
+    </div>
+    <div>
+      <h3 style="font-size:15px; margin-bottom:16px;">실행 로드맵</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:700; color:var(--primary); min-width:70px;">2025 Q4</div>
+          <div style="font-size:12px; color:var(--text-mid);">인도 Sircuss Record 샘플 수출 / 타겟 고객 리스트 구축</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:700; color:var(--primary); min-width:70px;">2026 H1</div>
+          <div style="font-size:12px; color:var(--text-mid);">북미 프레싱 공장 PVC 파일럿 납품 / 현지 딜러십 구축</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 16px; background:var(--blue-50); border-radius:10px;">
+          <div style="font-size:11px; font-weight:700; color:var(--primary); min-width:70px;">2026 H2</div>
+          <div style="font-size:12px; color:var(--text-mid);">유럽 메이저 제작사 샘플 & 계약 / 전시회 참가 (VinylCon 등)</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 16px; background:#f0f4f8; border-radius:10px;">
+          <div style="font-size:11px; font-weight:700; color:var(--charcoal); min-width:70px;">2027~</div>
+          <div style="font-size:12px; color:var(--text-mid);">PVC 반복 발주 전환 / 아시아 허브 포지셔닝 / 프레싱 해외 수주 확대</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">11 / 16</div>
+</div>
+
+<!-- ═══ SLIDE 12: FINANCIAL PERFORMANCE ═══ -->
+<div class="slide bg-white" data-slide="11">
+  <div class="top-bar"></div>
   <div class="section-label fade-up fade-up-1">FINANCIALS</div>
-  <h2 class="fade-up fade-up-1">재무 현황</h2>
-  <p class="subtitle fade-up fade-up-2" style="font-size:15px;">
-    <span class="badge badge-blue">2025년 흑자전환 달성, 본격 성장 궤도 진입</span>
-  </p>
+  <h2 class="fade-up fade-up-1">현재까지의 숫자</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:14px;">작지만, 이미 숫자로 검증이 시작된 회사입니다.</p>
 
   <div class="metric-grid fade-up fade-up-3">
     <div class="metric-card">
       <div class="metric-label">매출액</div>
       <div class="metric-value">3.86억원</div>
-      <div class="metric-change">+32.5%</div>
-      <div class="metric-note">2024년 2.91억 → 2025년 3.86억</div>
+      <div class="metric-change">+32.5% YoY</div>
+      <div class="metric-note">2024년 2.91억 → 2025년 3.86억 (확정 재무제표)</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">당기순이익</div>
       <div class="metric-value">1,299만원</div>
       <div class="metric-change">흑자전환</div>
-      <div class="metric-note">2024년 135만원 → 2025년 1,299만원</div>
+      <div class="metric-note">2024년 135만원 → 2025년 1,299만원 (+862%)</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">총자산</div>
       <div class="metric-value">4.06억원</div>
-      <div class="metric-change">+40.2%</div>
-      <div class="metric-note">2024년 2.90억 → 2025년 4.06억</div>
+      <div class="metric-change">+40.2% YoY</div>
+      <div class="metric-note">유동자산 2.11억 + 비유동자산 1.24억 + 투자자산 0.71억</div>
     </div>
     <div class="metric-card">
-      <div class="metric-label">매출원가율</div>
-      <div class="metric-value">91.2%</div>
-      <div class="metric-change">개선 중</div>
-      <div class="metric-note">원가 최적화 및 물량 확대 진행</div>
+      <div class="metric-label">납품 실적</div>
+      <div class="metric-value">26,000장</div>
+      <div class="metric-change">장당 ASP 14,834원</div>
+      <div class="metric-note">150+ 프로젝트 / 과세표준증명 기준</div>
     </div>
   </div>
-  <div class="slide-num">11 / 15</div>
+
+  <div class="insight-bar fade-up fade-up-4">
+    이 회사는 아직 대형 플레이어는 아니지만, <strong>매출 성장과 흑자전환을 동시에 시작</strong>한 초기 제조 기업입니다. 지금 필요한 것은 연명용 자금이 아니라, <strong>성장 구조를 강화할 자금</strong>입니다.
+  </div>
+  <div class="slide-num">12 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 12: 원가 구조 ═══ -->
-<div class="slide bg-white" data-slide="11">
+<!-- ═══ SLIDE 13: UNIT ECONOMICS ═══ -->
+<div class="slide bg-white" data-slide="12">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">COST STRUCTURE</div>
-  <h2 class="fade-up fade-up-1">원가 구조 & 수익성 전략</h2>
+  <div class="section-label fade-up fade-up-1">UNIT ECONOMICS</div>
+  <h2 class="fade-up fade-up-1">볼륨이 붙을수록 좋아지는 구조</h2>
 
-  <div class="dual-panel fade-up fade-up-3">
-    <div class="panel" style="background:var(--light-bg); border:1px solid rgba(0,102,255,0.08);">
-      <div class="panel-header blue">원가 구조 (2025 기준)</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px;" class="fade-up fade-up-3">
+    <div>
+      <h3 style="font-size:14px; margin-bottom:12px;">원가 구조 (2025 실적 기준)</h3>
       <div class="bar-chart">
         <div class="bar-row"><div class="bar-label">재료비 (PVC+인쇄물)</div><div class="bar-track"><div class="bar-fill" style="width:40.7%;">40.7%</div></div></div>
         <div class="bar-row"><div class="bar-label">인건비 (6명)</div><div class="bar-track"><div class="bar-fill" style="width:36.6%;">36.6%</div></div></div>
-        <div class="bar-row"><div class="bar-label">제조원가</div><div class="bar-track"><div class="bar-fill" style="width:17.1%;">17.1%</div></div></div>
-        <div class="bar-row"><div class="bar-label">판관비</div><div class="bar-track"><div class="bar-fill" style="width:19.1%;">19.1%</div></div></div>
+        <div class="bar-row"><div class="bar-label">제조원가 (설비·금형)</div><div class="bar-track"><div class="bar-fill" style="width:17.1%;">17.1%</div></div></div>
+        <div class="bar-row"><div class="bar-label">판관비 (임대·영업)</div><div class="bar-track"><div class="bar-fill" style="width:19.1%;">19.1%</div></div></div>
+      </div>
+      <div style="margin-top:12px; padding:10px 14px; background:var(--blue-50); border-radius:8px;">
+        <div style="font-size:12px; color:var(--primary); font-weight:700;">장당 매출단가: 14,834원</div>
+        <div style="font-size:11px; color:var(--text-mid); margin-top:2px;">PVC 1,685원 + 인쇄물 3,993원 + 제조 2,539원 + 인건비 5,435원 + 판관비 2,827원</div>
       </div>
     </div>
-    <div class="panel panel-dark">
-      <div class="panel-header dark">수익성 개선 전략</div>
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <div style="border-left:3px solid var(--primary); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--primary);">단가 인상</h3>
-          <p style="font-size:13px; color:var(--text-mid);">장당 14,834원 → 17,000원+ (해외향)</p>
+    <div>
+      <h3 style="font-size:14px; margin-bottom:12px;">마진 개선 경로</h3>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+          <h3 style="font-size:13px; color:var(--primary); margin-bottom:2px;">ASP 상승</h3>
+          <p style="font-size:12px; color:var(--text-mid);">해외향 프리미엄 프로젝트 믹스 확대<br>14,834원 → 17,000원+ (프리미엄 비중 확대)</p>
         </div>
-        <div style="border-left:3px solid var(--primary); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--primary);">물량 확대</h3>
-          <p style="font-size:13px; color:var(--text-mid);">연 26,000장 → 50,000장 (BEP 달성)</p>
+        <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+          <h3 style="font-size:13px; color:var(--primary); margin-bottom:2px;">고정비 흡수</h3>
+          <p style="font-size:12px; color:var(--text-mid);">26,000장 → 50,000장 확대 시<br>인건비·설비 장당 부담 45% 감소</p>
         </div>
-        <div style="border-left:3px solid var(--primary); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--primary);">PVC 수출</h3>
-          <p style="font-size:13px; color:var(--text-mid);">10억원 매출 추가 (마진율 10~15%)</p>
+        <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
+          <h3 style="font-size:13px; color:var(--primary); margin-bottom:2px;">소재 매출 레이어</h3>
+          <p style="font-size:12px; color:var(--text-mid);">PVC 수출은 인건비·설비 부담 없는 추가 마진<br>GPM 10~15% / 반복 발주형</p>
         </div>
-        <div style="border-left:3px solid var(--primary); padding-left:14px;">
-          <h3 style="font-size:14px; color:var(--primary);">공헌이익률</h3>
-          <p style="font-size:13px; color:var(--text-mid);">50%로 고정비 흡수 구조 우수</p>
+        <div style="border-left:3px solid var(--charcoal); padding:10px 14px; background:#f0f4f8; border-radius:0 8px 8px 0;">
+          <h3 style="font-size:13px; color:var(--charcoal); margin-bottom:2px;">공헌이익률 ~59%</h3>
+          <p style="font-size:12px; color:var(--text-mid);">변동비(재료비) 비중 40.7% → 물량 확대 시 고정비 레버리지</p>
         </div>
       </div>
     </div>
   </div>
-  <div class="slide-num">12 / 15</div>
+  <div class="slide-num">13 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 13: 매출 성장 전망 ═══ -->
-<div class="slide bg-white" data-slide="12">
+<!-- ═══ SLIDE 14: GROWTH BRIDGE ═══ -->
+<div class="slide bg-white" data-slide="13">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">GROWTH</div>
-  <h2 class="fade-up fade-up-1">매출 성장 전망</h2>
+  <div class="section-label fade-up fade-up-1">GROWTH BRIDGE</div>
+  <h2 class="fade-up fade-up-1">2025에서 2028로, 어떻게 커지는가</h2>
+  <p class="subtitle fade-up fade-up-2" style="font-size:14px;">목표 숫자가 아니라, 각 증분이 무엇에서 나오는지를 설명합니다.</p>
 
-  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:32px; margin-top:20px;" class="fade-up fade-up-3">
+  <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:28px; margin-top:16px;" class="fade-up fade-up-3">
     <div>
       <div class="col-chart" id="revenue-chart">
         <div class="col-bars">
@@ -781,106 +914,137 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
         <div class="col-labels">
           <div class="col-label-item">2024<br>실적</div>
           <div class="col-label-item">2025<br>실적</div>
-          <div class="col-label-item">2026E<br>LP+PVC</div>
+          <div class="col-label-item">2026E</div>
           <div class="col-label-item">2027E</div>
           <div class="col-label-item">2028E</div>
         </div>
       </div>
-      <p style="text-align:center; font-size:12px; color:var(--text-light); margin-top:12px;">(단위: 억원)</p>
+      <p style="text-align:center; font-size:11px; color:var(--text-light); margin-top:8px;">(단위: 억원)</p>
     </div>
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <h3 style="font-size:15px; margin-bottom:4px;">주요 가정</h3>
-      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2026:</strong> LP 프레싱 4억 + PVC 수출 10억</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="padding:14px; background:var(--blue-50); border-radius:10px; border-left:3px solid var(--primary);">
+        <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">2026E = 14억</div>
+        <div style="font-size:11px; color:var(--text-mid); line-height:1.6;">
+          기존 국내 프레싱 반복 매출 ~4억<br>
+          + 신규 프리미엄/해외 프로젝트<br>
+          + PVC 파일럿·초도 발주 ~10억
+        </div>
       </div>
-      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2027:</strong> PVC 수출 확대, 유럽 시장 본격 진입</p>
+      <div style="padding:14px; background:var(--blue-50); border-radius:10px; border-left:3px solid var(--primary-dark);">
+        <div style="font-size:12px; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">2027E = 25억</div>
+        <div style="font-size:11px; color:var(--text-mid); line-height:1.6;">
+          국내 프레싱 안정 성장 ~6억<br>
+          + 해외 프레싱 수주 확대<br>
+          + PVC 반복 발주 전환 ~15억+
+        </div>
       </div>
-      <div style="border-left:3px solid var(--primary); padding:10px 14px; background:var(--light-bg); border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--text-mid); line-height:1.6;"><strong style="color:var(--primary);">2028:</strong> 아시아 PVC 허브 지위 확립</p>
-      </div>
-      <div style="border-left:3px solid var(--charcoal); padding:10px 14px; background:#f0f4f8; border-radius:0 8px 8px 0;">
-        <p style="font-size:13px; color:var(--charcoal); line-height:1.6;"><strong>장기:</strong> 아시아 최대 PVC 소재 공급업체</p>
+      <div style="padding:14px; background:#f0f4f8; border-radius:10px; border-left:3px solid var(--charcoal);">
+        <div style="font-size:12px; font-weight:700; color:var(--charcoal); margin-bottom:6px;">2028E = 40억</div>
+        <div style="font-size:11px; color:var(--text-mid); line-height:1.6;">
+          프레싱 고부가 믹스 확장 ~10억<br>
+          + 소재 수출 본격화 ~25억+<br>
+          + 아시아 허브 포지셔닝
+        </div>
       </div>
     </div>
   </div>
-  <div class="slide-num">13 / 15</div>
+  <div class="slide-num">14 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 14: 투자 유치 ═══ -->
-<div class="slide bg-white" data-slide="13">
+<!-- ═══ SLIDE 15: USE OF FUNDS ═══ -->
+<div class="slide bg-white" data-slide="14">
   <div class="top-bar"></div>
-  <div class="section-label fade-up fade-up-1">INVESTMENT</div>
-  <h2 class="fade-up fade-up-1">투자 유치 계획</h2>
+  <div class="section-label fade-up fade-up-1">USE OF FUNDS</div>
+  <h2 class="fade-up fade-up-1">투자금은 어디에 쓰이고,<br>무엇을 바꾸는가</h2>
 
-  <div class="fade-up fade-up-2" style="background:linear-gradient(135deg, var(--dark) 0%, var(--charcoal) 100%); color:white; padding:20px 32px; border-radius:14px; text-align:center; margin:16px 0;">
-    <p style="font-size:14px; color:var(--blue-200); margin-bottom:4px;">시드 투자 희망 금액</p>
+  <div class="fade-up fade-up-2" style="background:linear-gradient(135deg, var(--dark) 0%, var(--charcoal) 100%); color:white; padding:16px 32px; border-radius:14px; text-align:center; margin:12px 0;">
+    <p style="font-size:13px; color:var(--blue-200); margin-bottom:4px;">시드 투자 희망 금액</p>
     <p style="font-size:32px; font-weight:900;">2 ~ 5억원</p>
   </div>
 
-  <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:24px;" class="fade-up fade-up-3">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;" class="fade-up fade-up-3">
     <div>
-      <h3 style="font-size:15px; margin-bottom:12px;">자금 사용 계획</h3>
-      <div class="alloc-row">
-        <div class="alloc-pct">40%</div>
-        <div class="alloc-info"><h4>글로벌 영업·마케팅</h4><p>북미·유럽 딜러십 확보, 전시회 참가, B2B 영업 인프라 구축</p></div>
-      </div>
-      <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--primary-dark), var(--primary));">25%</div>
-        <div class="alloc-info"><h4>생산설비 증설</h4><p>프레싱 라인 증설, PVC 컴파운딩 설비 보강</p></div>
-      </div>
-      <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--charcoal), var(--primary-dark));">20%</div>
-        <div class="alloc-info"><h4>R&D (친환경 PVC)</h4><p>친환경 소재 R&D, 인증 취득 (RoHS, REACH)</p></div>
-      </div>
-      <div class="alloc-row">
-        <div class="alloc-pct" style="background:linear-gradient(135deg, var(--dark), var(--charcoal));">15%</div>
-        <div class="alloc-info"><h4>운영자금</h4><p>인력 충원, 물류체계 구축, 해외 법인 설립 준비</p></div>
+      <h3 style="font-size:14px; margin-bottom:10px;">자금 사용 계획 &amp; 기대 산출물</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:12px; padding:12px 16px; background:var(--blue-50); border-radius:10px; align-items:flex-start;">
+          <div class="alloc-pct" style="width:44px; height:44px; font-size:14px; border-radius:10px;">40%</div>
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--text-dark);">글로벌 영업 인프라</div>
+            <div style="font-size:11px; color:var(--text-mid);">딜러십·전시회·B2B 영업 → 해외 리드 & 파일럿 확보</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; padding:12px 16px; background:var(--blue-50); border-radius:10px; align-items:flex-start;">
+          <div class="alloc-pct" style="width:44px; height:44px; font-size:14px; border-radius:10px; background:linear-gradient(135deg, var(--primary-dark), var(--primary));">25%</div>
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--text-dark);">생산설비 증설</div>
+            <div style="font-size:11px; color:var(--text-mid);">프레싱 라인·PVC 설비 → 납기 대응력 & 생산성 향상</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; padding:12px 16px; background:#f0f4f8; border-radius:10px; align-items:flex-start;">
+          <div class="alloc-pct" style="width:44px; height:44px; font-size:14px; border-radius:10px; background:linear-gradient(135deg, var(--charcoal), var(--primary-dark));">20%</div>
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--text-dark);">R&D / 인증</div>
+            <div style="font-size:11px; color:var(--text-mid);">친환경 소재 R&D, RoHS·REACH → 대형 고객군 진입</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; padding:12px 16px; background:#f0f4f8; border-radius:10px; align-items:flex-start;">
+          <div class="alloc-pct" style="width:44px; height:44px; font-size:14px; border-radius:10px; background:linear-gradient(135deg, var(--dark), var(--charcoal));">15%</div>
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--text-dark);">운영자금</div>
+            <div style="font-size:11px; color:var(--text-mid);">인력 충원·물류 → 대량 주문 대응 안정성</div>
+          </div>
+        </div>
       </div>
     </div>
-    <div style="background:var(--blue-50); border-radius:16px; padding:28px; border-left:4px solid var(--primary);">
-      <h3 style="font-size:15px; color:var(--primary); margin-bottom:16px;">투자 기대 효과</h3>
+    <div style="background:var(--blue-50); border-radius:16px; padding:24px; border-left:4px solid var(--primary);">
+      <h3 style="font-size:14px; color:var(--primary); margin-bottom:14px;">투자 후 변화</h3>
       <div class="returns-list">
-        <div class="return-item"><div class="return-check">&#10003;</div>2026년 매출 14억+ (전년비 3.6배 성장)</div>
-        <div class="return-item"><div class="return-check">&#10003;</div>글로벌 PVC 소재 수출 본격 개시</div>
-        <div class="return-item"><div class="return-check">&#10003;</div>시리즈A 투자 연계 기반 마련</div>
-        <div class="return-item"><div class="return-check">&#10003;</div>아시아 최초 프리미엄 PVC 수출기업</div>
-        <div class="return-item"><div class="return-check">&#10003;</div>연간 매출 성장률 60%+ 유지</div>
+        <div class="return-item"><div class="return-check">&#10003;</div><span style="font-size:13px;">2026년 매출 14억+ (전년비 3.6배)</span></div>
+        <div class="return-item"><div class="return-check">&#10003;</div><span style="font-size:13px;">글로벌 PVC 소재 수출 본격 개시</span></div>
+        <div class="return-item"><div class="return-check">&#10003;</div><span style="font-size:13px;">해외 거래선 3곳+ 확보</span></div>
+        <div class="return-item"><div class="return-check">&#10003;</div><span style="font-size:13px;">시리즈A 연계 기반 마련</span></div>
+        <div class="return-item"><div class="return-check">&#10003;</div><span style="font-size:13px;">연간 매출 성장률 60%+ 유지</span></div>
+      </div>
+      <div style="margin-top:14px; padding:10px 14px; background:rgba(0,102,255,0.06); border-radius:8px;">
+        <p style="font-size:11px; color:var(--charcoal); line-height:1.5;">
+          <strong>핵심:</strong> 자금은 비용을 메우는 것이 아니라, 수주 전환율·생산성·고객 신뢰·확장 속도를 동시에 높이는 데 쓰입니다.
+        </p>
       </div>
     </div>
   </div>
-  <div class="slide-num">14 / 15</div>
+  <div class="slide-num">15 / 16</div>
 </div>
 
-<!-- ═══ SLIDE 15: CLOSING ═══ -->
-<div class="slide bg-dark" data-slide="14">
+<!-- ═══ SLIDE 16: CLOSING ═══ -->
+<div class="slide bg-dark" data-slide="15">
   <img src="about-hero.jpeg" alt="" class="cover-bg-img" style="opacity:0.1;">
   <div class="side-line" style="z-index:1;"></div>
   <div style="position:relative; z-index:1;">
-    <div class="section-label fade-up fade-up-1">CHAMPION PRESSING</div>
-    <h1 class="fade-up fade-up-2" style="font-size:48px; margin-bottom:12px;">
-      바이닐의 미래,<br>챔피언이 만듭니다.
+    <div class="section-label fade-up fade-up-1">STRATEGIC VALUE</div>
+    <h1 class="fade-up fade-up-2" style="font-size:38px; margin-bottom:12px; line-height:1.4;">
+      Champion Pressing is not just pressing records.<br>
+      <span style="color:var(--primary-light);">We are building the premium analog<br>supply chain for Asia.</span>
     </h1>
-    <p class="subtitle fade-up fade-up-3" style="font-size:18px;">
-      LP를 만드는 기업에서, LP의 원재료를 지배하는 기업으로.
+    <p class="subtitle fade-up fade-up-3" style="font-size:16px;">
+      프레싱이라는 코어 사업 위에, 소재·패키징·글로벌 수출이라는<br>성장 옵션을 얹는 구조. 점점 더 많은 가치를 안으로 끌어오는 플랫폼.
     </p>
 
     <div class="closing-stats fade-up fade-up-3">
       <div class="closing-stat">
-        <div class="value">4,790만장</div>
-        <div class="label">美 바이닐 19년 연속 성장</div>
+        <div class="value">150+</div>
+        <div class="label">Projects Delivered</div>
       </div>
       <div class="closing-stat">
-        <div class="value">32.5%</div>
-        <div class="label">매출 성장률 (YoY)</div>
+        <div class="value">100K+</div>
+        <div class="label">Units Pressed</div>
       </div>
       <div class="closing-stat">
-        <div class="value">10억</div>
-        <div class="label">2026 PVC 수출 목표</div>
+        <div class="value">2025</div>
+        <div class="label">Profit Turned Positive</div>
       </div>
       <div class="closing-stat">
-        <div class="value">흑자전환</div>
-        <div class="label">2025년 달성</div>
+        <div class="value">PVC</div>
+        <div class="label">Expansion Optionality</div>
       </div>
     </div>
   </div>
@@ -890,9 +1054,8 @@ h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
     <p style="color:rgba(158,197,255,0.6); font-size:14px;">
       (주)챔피언프레싱 &nbsp;|&nbsp; 경기도 남양주시 &nbsp;|&nbsp; championpressing@gmail.com &nbsp;|&nbsp; 070-8844-2094 &nbsp;|&nbsp; www.championpressing.com
     </p>
-    <p style="color:rgba(158,197,255,0.4); font-size:16px; margin-top:12px; font-weight:500;">감사합니다</p>
   </div>
-  <div class="slide-num" style="z-index:1;">15 / 15</div>
+  <div class="slide-num" style="z-index:1;">16 / 16</div>
 </div>
 
 </div>
@@ -934,7 +1097,7 @@ let touchStartX = 0;
 document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
 document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); } });
 const observer = new MutationObserver(() => {
-  const chartSlide = document.querySelector('[data-slide="12"]');
+  const chartSlide = document.querySelector('[data-slide="13"]');
   if (chartSlide && chartSlide.classList.contains('active')) {
     chartSlide.querySelectorAll('.col-bars .col-bar').forEach(bar => { const h = bar.dataset.height; bar.style.height = '0%'; setTimeout(() => { bar.style.height = h + '%'; }, 100); });
   }
